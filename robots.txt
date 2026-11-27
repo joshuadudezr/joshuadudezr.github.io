@@ -1,2 +1,52 @@
+# Keep only the Christmas list page out of search results and AI crawlers.
+# Everything else on the site stays indexable.
 User-agent: *
-Disallow:
+Disallow: /christmas2026.html
+
+User-agent: GPTBot
+Disallow: /christmas2026.html
+
+User-agent: ChatGPT-User
+Disallow: /christmas2026.html
+
+User-agent: OAI-SearchBot
+Disallow: /christmas2026.html
+
+User-agent: CCBot
+Disallow: /christmas2026.html
+
+User-agent: anthropic-ai
+Disallow: /christmas2026.html
+
+User-agent: ClaudeBot
+Disallow: /christmas2026.html
+
+User-agent: Claude-Web
+Disallow: /christmas2026.html
+
+User-agent: Google-Extended
+Disallow: /christmas2026.html
+
+User-agent: PerplexityBot
+Disallow: /christmas2026.html
+
+User-agent: Perplexity-User
+Disallow: /christmas2026.html
+
+User-agent: Applebot-Extended
+Disallow: /christmas2026.html
+
+User-agent: Meta-ExternalAgent
+Disallow: /christmas2026.html
+
+User-agent: Meta-ExternalFetcher
+Disallow: /christmas2026.html
+
+User-agent: Bytespider
+Disallow: /christmas2026.html
+
+User-agent: DuckAssistBot
+Disallow: /christmas2026.html
+
+User-agent: cohere-ai
+Disallow: /christmas2026.html
