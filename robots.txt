@@ -1,5 +1,5 @@
-# Keep only the Christmas list page out of search results and AI crawlers.
-# Everything else on the site stays indexable.
+# Joshua Ryan
+# Joshua Ryan
 User-agent: *
 Disallow: /christmas2026.html
 
