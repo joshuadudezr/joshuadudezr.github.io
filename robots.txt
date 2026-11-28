@@ -50,3 +50,5 @@ Disallow: /christmas2026.html
 
 User-agent: cohere-ai
 Disallow: /christmas2026.html
+
+Sitemap: https://joshryan.fyi/sitemap.xml
