@@ -51,4 +51,58 @@ Disallow: /christmas2026.html
 User-agent: cohere-ai
 Disallow: /christmas2026.html
 
+User-agent: ia_archiver
+Disallow: /christmas2026.html
+
+User-agent: archive.org_bot
+Disallow: /christmas2026.html
+
+User-agent: Amazonbot
+Disallow: /christmas2026.html
+
+User-agent: Applebot
+Disallow: /christmas2026.html
+
+User-agent: GoogleOther
+Disallow: /christmas2026.html
+
+User-agent: Diffbot
+Disallow: /christmas2026.html
+
+User-agent: YouBot
+Disallow: /christmas2026.html
+
+User-agent: DuckDuckBot
+Disallow: /christmas2026.html
+
+User-agent: Baiduspider
+Disallow: /christmas2026.html
+
+User-agent: PetalBot
+Disallow: /christmas2026.html
+
+User-agent: AhrefsBot
+Disallow: /christmas2026.html
+
+User-agent: SemrushBot
+Disallow: /christmas2026.html
+
+User-agent: MJ12bot
+Disallow: /christmas2026.html
+
+User-agent: DotBot
+Disallow: /christmas2026.html
+
+User-agent: facebookexternalhit
+Disallow: /christmas2026.html
+
+User-agent: Twitterbot
+Disallow: /christmas2026.html
+
+User-agent: LinkedInBot
+Disallow: /christmas2026.html
+
+User-agent: YandexBot
+Disallow: /christmas2026.html
+
 Sitemap: https://joshryan.fyi/sitemap.xml
