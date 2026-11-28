@@ -1,0 +1,214 @@
+# Joshua Ryan
+# Joshua Ryan
+
+User-agent: *
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: GPTBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: ChatGPT-User
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: OAI-SearchBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: CCBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: anthropic-ai
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: ClaudeBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Claude-Web
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Google-Extended
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: PerplexityBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Perplexity-User
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Applebot-Extended
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Meta-ExternalAgent
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Meta-ExternalFetcher
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Bytespider
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: DuckAssistBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: cohere-ai
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: ia_archiver
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: archive.org_bot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Amazonbot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Applebot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: GoogleOther
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Diffbot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: YouBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: DuckDuckBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Baiduspider
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: PetalBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: AhrefsBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: SemrushBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: MJ12bot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: DotBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: facebookexternalhit
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: Twitterbot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: LinkedInBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+User-agent: YandexBot
+Disallow: /christmas2026.html
+Disallow: /418.html
+Disallow: /helen.html
+Disallow: /joshuatools.html
+
+Sitemap: https://joshryan.fyi/sitemap.xml
