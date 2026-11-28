@@ -39,7 +39,16 @@
   </style>
 </head>
 <body>
-  <iframe src="https://joshryan.notion.site/ebd/4257ab021f3e81508802c9046c14e540" allowfullscreen title="ok so yeah"></iframe>
+  <iframe id="list" src="https://joshryan.notion.site/ebd/4257ab021f3e81508802c9046c14e540" allowfullscreen title="ok so yeah"></iframe>
   <div class="fallback">List not loading? <a href="https://joshryan.notion.site/4257ab021f3e81508802c9046c14e540">Open it directly</a></div>
+  <script>
+    var loaded = false;
+    document.getElementById('list').addEventListener('load', function () { loaded = true; });
+    setTimeout(function () {
+      if (!loaded) {
+        window.location.href = 'https://joshryan.notion.site/4257ab021f3e81508802c9046c14e540';
+      }
+    }, 10000);
+  </script>
 </body>
 </html>
