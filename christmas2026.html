@@ -159,7 +159,7 @@
       render();
       if (checked && el) {
         var r = el.getBoundingClientRect();
-        burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+        celebrate(r.left + r.width / 2, r.top + r.height / 2);
       }
       statusEl.textContent = "Saving\u2026";
       fetch(SUPABASE_URL + "/rest/v1/christmas_checks?on_conflict=item_id", {
@@ -195,16 +195,18 @@
 
     setInterval(function () { if (!toggling) fetchState().catch(function () {}); }, 15000);
 
-    var confettiCanvas = document.getElementById("confetti");
-    var confettiCtx = confettiCanvas.getContext("2d");
-    var confettiColors = ["#d13438", "#0f7b3d", "#f2c94c", "#ffffff", "#e8a838", "#2e9e5b"];
+    var partyCanvas = document.getElementById("confetti");
+    var partyCtx = partyCanvas.getContext("2d");
+    var partyColors = ["#d13438", "#0f7b3d", "#f2c94c", "#ffffff", "#e8a838", "#2e9e5b", "#7c5cff", "#ff5fa2"];
     var confettiPieces = [];
-    var confettiRunning = false;
-    function confettiResize() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
-    window.addEventListener("resize", confettiResize);
-    confettiResize();
+    var rockets = [];
+    var sparks = [];
+    var partyRunning = false;
+    function partyResize() { partyCanvas.width = window.innerWidth; partyCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", partyResize);
+    partyResize();
+    function partyReducedMotion() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
     function burstConfetti(x, y) {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       for (var i = 0; i < 90; i++) {
         var angle = Math.random() * Math.PI * 2;
         var speed = 2 + Math.random() * 7;
@@ -216,16 +218,47 @@
           h: 8 + Math.random() * 8,
           rot: Math.random() * Math.PI,
           vr: (Math.random() - 0.5) * 0.2,
-          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          color: partyColors[Math.floor(Math.random() * partyColors.length)],
           round: Math.random() < 0.5,
           life: 1
         });
       }
-      if (!confettiRunning) { confettiRunning = true; requestAnimationFrame(confettiTick); }
     }
-    function confettiTick() {
-      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      confettiPieces = confettiPieces.filter(function (p) { return p.y < confettiCanvas.height + 20 && p.life > 0; });
+    function launchFirework() {
+      rockets.push({
+        x: partyCanvas.width * (0.15 + Math.random() * 0.7),
+        y: partyCanvas.height + 12,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -(11 + Math.random() * 3),
+        targetY: partyCanvas.height * (0.12 + Math.random() * 0.3),
+        color: partyColors[Math.floor(Math.random() * partyColors.length)]
+      });
+    }
+    function explodeFirework(x, y, color) {
+      for (var i = 0; i < 70; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 1 + Math.random() * 5;
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 2 + Math.random() * 2.5,
+          color: Math.random() < 0.7 ? color : partyColors[Math.floor(Math.random() * partyColors.length)],
+          life: 1
+        });
+      }
+    }
+    function celebrate(x, y) {
+      if (partyReducedMotion()) return;
+      burstConfetti(x, y);
+      launchFirework();
+      setTimeout(launchFirework, 250);
+      setTimeout(launchFirework, 500);
+      if (!partyRunning) { partyRunning = true; requestAnimationFrame(partyTick); }
+    }
+    function partyTick() {
+      partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height);
+      confettiPieces = confettiPieces.filter(function (p) { return p.y < partyCanvas.height + 20 && p.life > 0; });
       confettiPieces.forEach(function (p) {
         p.vy += 0.15;
         p.x += p.vx;
@@ -233,17 +266,51 @@
         p.vx *= 0.99;
         p.rot += p.vr;
         p.life -= 0.004;
-        confettiCtx.save();
-        confettiCtx.globalAlpha = Math.max(p.life, 0);
-        confettiCtx.translate(p.x, p.y);
-        confettiCtx.rotate(p.rot);
-        confettiCtx.fillStyle = p.color;
-        if (p.round) { confettiCtx.beginPath(); confettiCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); confettiCtx.fill(); }
-        else { confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
-        confettiCtx.restore();
+        partyCtx.save();
+        partyCtx.globalAlpha = Math.max(p.life, 0);
+        partyCtx.translate(p.x, p.y);
+        partyCtx.rotate(p.rot);
+        partyCtx.fillStyle = p.color;
+        if (p.round) { partyCtx.beginPath(); partyCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); partyCtx.fill(); }
+        else { partyCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+        partyCtx.restore();
       });
-      if (confettiPieces.length) { requestAnimationFrame(confettiTick); }
-      else { confettiRunning = false; confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+      var aliveRockets = [];
+      rockets.forEach(function (rk) {
+        rk.vy += 0.12;
+        rk.x += rk.vx;
+        rk.y += rk.vy;
+        if (rk.y <= rk.targetY || rk.vy >= -1) {
+          explodeFirework(rk.x, rk.y, rk.color);
+        } else {
+          aliveRockets.push(rk);
+          partyCtx.save();
+          partyCtx.fillStyle = rk.color;
+          partyCtx.beginPath();
+          partyCtx.arc(rk.x, rk.y, 3, 0, Math.PI * 2);
+          partyCtx.fill();
+          partyCtx.restore();
+        }
+      });
+      rockets = aliveRockets;
+      sparks = sparks.filter(function (s) { return s.life > 0; });
+      sparks.forEach(function (s) {
+        s.vy += 0.05;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.99;
+        s.vy *= 0.99;
+        s.life -= 0.012;
+        partyCtx.save();
+        partyCtx.globalAlpha = Math.max(s.life, 0);
+        partyCtx.fillStyle = s.color;
+        partyCtx.beginPath();
+        partyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        partyCtx.fill();
+        partyCtx.restore();
+      });
+      if (confettiPieces.length || rockets.length || sparks.length) { requestAnimationFrame(partyTick); }
+      else { partyRunning = false; partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height); }
     }
   </script>
 </body>
