@@ -66,9 +66,11 @@
     .item.is-checked .reserved { display: block; }
     .foot { color: #9b9a97; font-size: 13px; line-height: 1.5; margin-top: 28px; }
     .error { color: #c0392b; font-size: 14px; margin: 0 0 16px; display: none; }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
   </style>
 </head>
 <body>
+  <canvas id="confetti"></canvas>
   <div class="page">
     <h1>&#127876; Christmas</h1>
     <p class="intro">Check the box next to anything you are getting, so nobody buys the same thing twice.</p>
@@ -186,6 +188,52 @@
     });
 
     setInterval(function () { if (!toggling) fetchState().catch(function () {}); }, 15000);
+
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var canvas = document.getElementById("confetti");
+      var ctx = canvas.getContext("2d");
+      var colors = ["#d13438", "#0f7b3d", "#f2c94c", "#ffffff", "#e8a838", "#2e9e5b"];
+      var pieces = [];
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      window.addEventListener("resize", resize);
+      resize();
+      function makePiece(startTop) {
+        return {
+          x: Math.random() * canvas.width,
+          y: startTop ? -12 : Math.random() * canvas.height,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          vy: 0.6 + Math.random() * 1.4,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.01 + Math.random() * 0.02,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.05,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          round: Math.random() < 0.5
+        };
+      }
+      for (var i = 0; i < 60; i++) pieces.push(makePiece(false));
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function (p) {
+          p.y += p.vy;
+          p.sway += p.swaySpeed;
+          p.x += Math.sin(p.sway) * 0.5;
+          p.rot += p.vr;
+          if (p.y > canvas.height + 14) { var fresh = makePiece(true); for (var k in fresh) p[k] = fresh[k]; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+          else { ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+          ctx.restore();
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
   </script>
 </body>
 </html>
