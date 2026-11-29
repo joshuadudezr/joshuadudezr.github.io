@@ -1,27 +1,191 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>J O S H</title>
+  <title>Christmas</title>
   <style>
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
+      background: #fff;
+      color: #37352f;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 708px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font-size: 40px; line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
+    .intro { color: #787774; font-size: 16px; line-height: 1.5; margin: 0 0 28px; }
+    .status { color: #9b9a97; font-size: 13px; margin: 0 0 20px; min-height: 18px; }
+    .item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 4px;
+      border-top: 1px solid #ececea;
+      align-items: flex-start;
+    }
+    .item:last-of-type { border-bottom: 1px solid #ececea; }
+    .box {
+      flex: 0 0 auto;
+      width: 18px; height: 18px;
+      margin-top: 3px;
+      border: 1.5px solid #b6b5b2;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
       padding: 0;
-      height: 100%;
-      overflow: hidden;
     }
-    iframe {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      border: 0;
+    .box:hover { border-color: #37352f; }
+    .box:disabled { cursor: default; opacity: 0.5; }
+    .box.checked { background: #37352f; border-color: #37352f; }
+    .box.checked::after {
+      content: "";
+      position: absolute;
+      left: 5px; top: 1px;
+      width: 4px; height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
     }
+    .body { flex: 1; min-width: 0; }
+    .name { font-size: 16px; line-height: 1.5; font-weight: 600; }
+    .detail { color: #787774; font-size: 14px; line-height: 1.5; margin-top: 2px; }
+    .link { margin-top: 2px; }
+    .link a { color: #0b57d0; font-size: 14px; text-decoration: none; }
+    .link a:hover { text-decoration: underline; }
+    .reserved {
+      display: none;
+      margin-top: 4px;
+      font-size: 13px;
+      color: #0f7b3d;
+      font-weight: 600;
+    }
+    .item.is-checked .name, .item.is-checked .detail { text-decoration: line-through; text-decoration-color: #a3a2a0; }
+    .item.is-checked .reserved { display: block; }
+    .foot { color: #9b9a97; font-size: 13px; line-height: 1.5; margin-top: 28px; }
+    .error { color: #c0392b; font-size: 14px; margin: 0 0 16px; display: none; }
   </style>
 </head>
 <body>
-  <iframe src="https://joshryan.notion.site/ebd/4257ab021f3e81508802c9046c14e540" allowfullscreen title="ok so yeah"></iframe>
+  <div class="page">
+    <h1>&#127876; Christmas</h1>
+    <p class="intro">Check the box next to anything you are getting, so nobody buys the same thing twice.</p>
+    <p class="status" id="status">Loading the list&hellip;</p>
+    <p class="error" id="error"></p>
+    <div id="list"></div>
+    <p class="foot">No account needed, just tap a box. If a box is checked, someone already got it.</p>
+  </div>
+  <script>
+    var SUPABASE_URL = "https://pdggbgjlevadwuyhuzpc.supabase.co";
+    var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkZ2diZ2psZXZhZHd1eWh1enBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMxMTIsImV4cCI6MjExMTQ4OTExMn0.c8upqpck1zmnlPk51Y-TdVVzBuOB5um5abVqSVIw1Hs";
+
+    var ITEMS = [
+      { id: "whoosh", name: "WHOOSH! Electronics Screen Cleaner Liquid Refill, 32.1 fl oz, $21.24", detail: "Black Friday deal, 15% off, typical price $24.99. Sprayer liquid for electronics.", link: "https://www.amazon.com/dp/B0CTJ731VB" },
+      { id: "strobe", name: "Drone Strobe Light (Universal, 1 pack), $11.99", detail: "Clip-on anti-collision strobe light for night flying, fits Mini 4 Pro and other DJI drones.", link: "https://a.co/d/0cnGeI9f" },
+      { id: "cable", name: "Anker USB-C to USB-C Cable, 100W (2-Pack, 6 ft, Black), $9.49 with Prime", detail: "Braided 100W fast charging cable, 2-pack, charges the Anker power bank at its full 100W.", link: "https://www.amazon.com/dp/B09LCJPZ1P" }
+    ];
+
+    var state = {};
+    var toggling = false;
+    var listEl = document.getElementById("list");
+    var statusEl = document.getElementById("status");
+    var errorEl = document.getElementById("error");
+
+    function headers() {
+      return { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    }
+
+    function render() {
+      listEl.innerHTML = "";
+      ITEMS.forEach(function (item) {
+        var checked = !!state[item.id];
+        var row = document.createElement("div");
+        row.className = "item" + (checked ? " is-checked" : "");
+        var box = document.createElement("button");
+        box.className = "box" + (checked ? " checked" : "");
+        box.setAttribute("aria-label", (checked ? "Uncheck " : "Check ") + item.name);
+        box.addEventListener("click", function () { toggle(item.id, !checked); });
+        var body = document.createElement("div");
+        body.className = "body";
+        var name = document.createElement("div");
+        name.className = "name";
+        name.textContent = item.name;
+        var detail = document.createElement("div");
+        detail.className = "detail";
+        detail.textContent = item.detail;
+        var link = document.createElement("div");
+        link.className = "link";
+        var a = document.createElement("a");
+        a.href = item.link;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Amazon";
+        link.appendChild(a);
+        var reserved = document.createElement("div");
+        reserved.className = "reserved";
+        reserved.textContent = "Reserved, someone got this one.";
+        body.appendChild(name);
+        body.appendChild(detail);
+        body.appendChild(link);
+        body.appendChild(reserved);
+        row.appendChild(box);
+        row.appendChild(body);
+        listEl.appendChild(row);
+      });
+    }
+
+    function fetchState() {
+      return fetch(SUPABASE_URL + "/rest/v1/christmas_checks?select=item_id,checked", { headers: headers() })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) {
+          var next = {};
+          rows.forEach(function (row) { next[row.item_id] = !!row.checked; });
+          state = next;
+          try { localStorage.setItem("christmas-checks", JSON.stringify(state)); } catch (e) {}
+          statusEl.textContent = "Updated just now.";
+          errorEl.style.display = "none";
+          render();
+        });
+    }
+
+    function toggle(id, checked) {
+      var prev = !!state[id];
+      state[id] = checked;
+      toggling = true;
+      render();
+      statusEl.textContent = "Saving\u2026";
+      fetch(SUPABASE_URL + "/rest/v1/christmas_checks?on_conflict=item_id", {
+        method: "POST",
+        headers: Object.assign(headers(), { "Prefer": "resolution=merge-duplicates" }),
+        body: JSON.stringify([{ item_id: id, checked: checked, updated_at: new Date().toISOString() }])
+      })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+        .then(function () { return fetchState(); })
+        .catch(function () {
+          state[id] = prev;
+          render();
+          errorEl.textContent = "That check did not save. Check your connection and try again.";
+          errorEl.style.display = "block";
+          statusEl.textContent = "";
+        })
+        .finally(function () { toggling = false; });
+    }
+
+    try {
+      var cached = JSON.parse(localStorage.getItem("christmas-checks") || "null");
+      if (cached) { state = cached; render(); statusEl.textContent = "Loading the latest\u2026"; }
+    } catch (e) {}
+
+    fetchState().catch(function () {
+      errorEl.textContent = "Check-off is offline right now. The list still shows below, try refreshing in a bit.";
+      errorEl.style.display = "block";
+      statusEl.textContent = "";
+      if (!Object.keys(state).length) { state = {}; render(); }
+    });
+
+    setInterval(function () { if (!toggling) fetchState().catch(function () {}); }, 15000);
+  </script>
 </body>
 </html>
