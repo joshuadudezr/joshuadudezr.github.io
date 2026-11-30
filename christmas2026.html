@@ -88,7 +88,8 @@
     var ITEMS = [
       { id: "whoosh", name: "WHOOSH! Electronics Screen Cleaner Liquid Refill, 32.1 fl oz, $21.24", detail: "Black Friday deal, 15% off, typical price $24.99. Sprayer liquid for electronics.", link: "https://www.amazon.com/dp/B0CTJ731VB" },
       { id: "strobe", name: "Drone Strobe Light (Universal, 1 pack), $11.99", detail: "Clip-on anti-collision strobe light for night flying, fits Mini 4 Pro and other DJI drones.", link: "https://a.co/d/0cnGeI9f" },
-      { id: "cable", name: "Anker USB-C to USB-C Cable, 100W (2-Pack, 6 ft, Black), $9.49 with Prime", detail: "Braided 100W fast charging cable, 2-pack, charges the Anker power bank at its full 100W.", link: "https://www.amazon.com/dp/B09LCJPZ1P" }
+      { id: "cable", name: "Anker USB-C to USB-C Cable, 100W (2-Pack, 6 ft, Black), $9.49 with Prime", detail: "Braided 100W fast charging cable, 2-pack, charges the Anker power bank at its full 100W.", link: "https://www.amazon.com/dp/B09LCJPZ1P" },
+      { id: "nano-5k", name: "Anker Nano Power Bank (5K, MagGo, Slim), $42.99", detail: "5,000mAh magnetic power bank, 15W Qi2 wireless, 20W USB-C, 0.34 in thin, 4.3 oz. Snaps onto iPhone 14.", link: "https://joshryan.fyi/ok", linkText: "See stores" }
     ];
 
     var state = {};
@@ -126,7 +127,7 @@
         a.href = item.link;
         a.target = "_blank";
         a.rel = "noopener";
-        a.textContent = "Amazon";
+        a.textContent = item.linkText || "Amazon";
         link.appendChild(a);
         var reserved = document.createElement("div");
         reserved.className = "reserved";
