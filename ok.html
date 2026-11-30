@@ -65,6 +65,7 @@
     .item.is-checked .name, .item.is-checked .detail { text-decoration: line-through; text-decoration-color: #a3a2a0; }
     .item.is-checked .reserved { display: block; }
     .error { color: #c0392b; font-size: 14px; margin: 0 0 16px; display: none; }
+    .retry { display: none; margin: 0 0 16px; padding: 6px 14px; border: 1.5px solid #37352f; border-radius: 6px; background: #fff; color: #37352f; font-size: 14px; font-weight: 600; cursor: pointer; }
     .stores {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -129,6 +130,7 @@
     <h1>Oh uh ok thanks ok thank you ok thanks thank you</h1>
     <p class="status" id="status">loading uh okay okay</p>
     <p class="error" id="error"></p>
+    <button id="retry" class="retry" type="button">try again</button>
     <div id="list"></div>
     <div class="stores">
       <a class="store" href="https://www.anker.com/products/a1665-5k-ultra-slim-qi2-power-bank?utm_source=youtube&amp;utm_medium=influencer&amp;utm_content=AppleInsider&amp;utm_campaign=kol_2025_Anker_Nano_Launch_Wave2_&amp;utm_term=ZMKLCkF1RE" target="_blank" rel="noopener">
@@ -164,6 +166,7 @@
     var listEl = document.getElementById("list");
     var statusEl = document.getElementById("status");
     var errorEl = document.getElementById("error");
+    var retryEl = document.getElementById("retry");
 
     function headers() {
       return { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" };
@@ -200,8 +203,10 @@
     }
 
     function fetchState() {
-      return fetch(SUPABASE_URL + "/rest/v1/christmas_checks?select=item_id,checked", { headers: headers() })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 10000);
+      return fetch(SUPABASE_URL + "/rest/v1/christmas_checks?select=item_id,checked", { headers: headers(), signal: controller.signal })
+        .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (rows) {
           var next = {};
           rows.forEach(function (row) { next[row.item_id] = !!row.checked; });
@@ -209,7 +214,13 @@
           try { localStorage.setItem("christmas-checks", JSON.stringify(state)); } catch (e) {}
           statusEl.textContent = "Updated just now cool";
           errorEl.style.display = "none";
+          retryEl.style.display = "none";
           render();
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          if (err && err.name === "AbortError") throw new Error("timed out after 10 seconds");
+          throw err;
         });
     }
 
@@ -223,18 +234,24 @@
         celebrate(r.left + r.width / 2, r.top + r.height / 2);
       }
       statusEl.textContent = "Saving\u2026";
+      var saveController = new AbortController();
+      var saveTimer = setTimeout(function () { saveController.abort(); }, 10000);
       fetch(SUPABASE_URL + "/rest/v1/christmas_checks?on_conflict=item_id", {
         method: "POST",
         headers: Object.assign(headers(), { "Prefer": "resolution=merge-duplicates" }),
+        signal: saveController.signal,
         body: JSON.stringify([{ item_id: id, checked: checked, updated_at: new Date().toISOString() }])
       })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+        .then(function (r) { clearTimeout(saveTimer); if (!r.ok) throw new Error("HTTP " + r.status); })
         .then(function () { return fetchState(); })
-        .catch(function () {
+        .catch(function (err) {
+          clearTimeout(saveTimer);
           state[id] = prev;
           render();
-          errorEl.textContent = "ok so that didnt work, your internet probably bad yeah ok yeah the internet is bad oh no";
+          var reason = (err && err.name === "AbortError") ? "timed out after 10 seconds" : (err && err.message ? err.message : "no internet");
+          errorEl.textContent = "ok so that didnt work (" + reason + "), try again";
           errorEl.style.display = "block";
+          retryEl.style.display = "inline-block";
           statusEl.textContent = "";
         })
         .finally(function () { toggling = false; });
@@ -246,13 +263,21 @@
     } catch (e) {}
     if (!Object.keys(state).length) { render(); }
 
-    fetchState().catch(function () {
-      errorEl.textContent = "Check-off is offline ok ok. The list still shows, but yeah, no, that's bad. Uh, fix it, please.";
+    function showLoadError(err) {
+      var reason = (err && err.message) ? err.message : "no internet";
+      errorEl.textContent = "Check-off is offline ok ok (" + reason + "). The list still shows, but yeah, no, that's bad. Uh, fix it, please.";
       errorEl.style.display = "block";
+      retryEl.style.display = "inline-block";
       statusEl.textContent = "";
       if (!Object.keys(state).length) { state = {}; render(); }
-      setTimeout(function () { fetchState().catch(function () {}); }, 5000);
+    }
+    retryEl.addEventListener("click", function () {
+      errorEl.style.display = "none";
+      retryEl.style.display = "none";
+      statusEl.textContent = "loading uh okay okay";
+      fetchState().catch(showLoadError);
     });
+    fetchState().catch(showLoadError);
 
     setInterval(function () { if (!toggling) fetchState().catch(function () {}); }, 15000);
 
