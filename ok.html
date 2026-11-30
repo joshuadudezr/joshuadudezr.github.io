@@ -68,7 +68,7 @@
     .retry { display: none; margin: 0 0 16px; padding: 6px 14px; border: 1.5px solid #37352f; border-radius: 6px; background: #fff; color: #37352f; font-size: 14px; font-weight: 600; cursor: pointer; }
     .stores {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 16px;
       margin-top: 28px;
     }
@@ -95,8 +95,10 @@
       justify-content: center;
     }
     .logo-anker { font-weight: 800; letter-spacing: 0.22em; font-size: 26px; color: #111; }
-    .logo-amazon { font-weight: 700; font-size: 28px; color: #111; letter-spacing: -0.02em; line-height: 1; }
-    .logo-amazon svg { display: block; margin: 2px auto 0; }
+    .logo-walmart { font-weight: 800; font-size: 24px; color: #0071dc; letter-spacing: -0.01em; }
+    .logo-target { font-weight: 800; font-size: 24px; color: #cc0000; letter-spacing: 0.04em; }
+    .logo-newegg { font-weight: 800; font-size: 24px; color: #1a2b4a; letter-spacing: -0.02em; }
+    .logo-newegg span { color: #f60; }
     .logo-bb {
       background: #fff200;
       color: #000;
@@ -108,6 +110,10 @@
       display: inline-block;
     }
     .store-name { margin-top: 14px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .store-price { margin-top: 4px; font-size: 15px; font-weight: 700; color: #0f7b3d; }
+    @media (max-width: 900px) {
+      .stores { grid-template-columns: repeat(2, 1fr); }
+    }
     .back { margin-top: 44px; }
     .back a {
       color: #19b5ff;
@@ -136,19 +142,27 @@
       <a class="store" href="https://www.anker.com/products/a1665-5k-ultra-slim-qi2-power-bank?utm_source=youtube&amp;utm_medium=influencer&amp;utm_content=AppleInsider&amp;utm_campaign=kol_2025_Anker_Nano_Launch_Wave2_&amp;utm_term=ZMKLCkF1RE" target="_blank" rel="noopener">
         <div class="logo-box"><span class="logo-anker">ANKER</span></div>
         <div class="store-name">Anker (no P.O. Box)</div>
-      </a>
-      <a class="store" href="https://www.amazon.com/dp/B0F8HXYD46" target="_blank" rel="noopener">
-        <div class="logo-box">
-          <div>
-            <div class="logo-amazon">amazon</div>
-            <svg width="72" height="16" viewBox="0 0 72 16" aria-hidden="true"><path d="M3 3 Q 36 18 65 4" stroke="#ff9900" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 0 L 68 5 L 60 10 Z" fill="#ff9900"/></svg>
-          </div>
-        </div>
-        <div class="store-name">Amazon</div>
+        <div class="store-price">$42.99</div>
       </a>
       <a class="store" href="https://www.bestbuy.com/product/anker-nano-power-bank-ultra-slim-5000mah-magnetic-battery-pack-15w-max-ultra-fast-magsafe-compatible-portable-charger-golden/JJ858RS3GJ/sku/12354592" target="_blank" rel="noopener">
         <div class="logo-box"><span class="logo-bb">BEST BUY</span></div>
         <div class="store-name">Best buy</div>
+        <div class="store-price">$42.99</div>
+      </a>
+      <a class="store" href="https://www.walmart.com/ip/Anker-Nano-Magnetic-Power-Bank-5-000mAh-Qi2-Certified-15W-Portable-Charger-Ultra-Slim-Travel-Essential-0-34-in-Qi2-15W-MagSafe-Battery-Pack-Compatibl/17367359280" target="_blank" rel="noopener">
+        <div class="logo-box"><span class="logo-walmart">Walmart</span></div>
+        <div class="store-name">Walmart</div>
+        <div class="store-price">$42.99</div>
+      </a>
+      <a class="store" href="https://www.target.com/p/anker-nano-magnetic-power-bank-5-000mah-qi2-certified-15w-portable-charger/-/A-1014974570" target="_blank" rel="noopener">
+        <div class="logo-box"><span class="logo-target">TARGET</span></div>
+        <div class="store-name">Target</div>
+        <div class="store-price">$42.99</div>
+      </a>
+      <a class="store" href="https://www.newegg.com/p/39G-000T-001A4?Item=39G-000T-001A4&amp;nm_mc=OTC-RSS&amp;cm_sp=OTC-RSS-_-Power+Banks-_-Anker-_-39G-000T-001A4" target="_blank" rel="noopener">
+        <div class="logo-box"><span class="logo-newegg">new<span>egg</span></span></div>
+        <div class="store-name">Newegg</div>
+        <div class="store-price">$54.99</div>
       </a>
     </div>
     <p class="back"><a href="https://joshryan.fyi/christmas2026.html"><span class="arrow">&larr;</span> Back</a></p>
