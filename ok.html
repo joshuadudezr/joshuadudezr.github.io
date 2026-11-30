@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Anker Nano 5K</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f2e9;
+      color: #37352f;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 708px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; font-weight: 700; }
+    .intro { color: #787774; font-size: 16px; line-height: 1.5; margin: 0 0 28px; }
+    .status { color: #9b9a97; font-size: 13px; margin: 0 0 20px; min-height: 18px; }
+    .item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 4px;
+      border-top: 1px solid #e5dfd2;
+      align-items: flex-start;
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .item:last-of-type { border-bottom: 1px solid #e5dfd2; }
+    .box {
+      flex: 0 0 auto;
+      width: 18px; height: 18px;
+      margin-top: 3px;
+      border: 1.5px solid #b6b5b2;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+    }
+    .box:hover { border-color: #37352f; }
+    .box:disabled { cursor: default; opacity: 0.5; }
+    .box.checked { background: #37352f; border-color: #37352f; }
+    .box.checked::after {
+      content: "";
+      position: absolute;
+      left: 5px; top: 1px;
+      width: 4px; height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .body { flex: 1; min-width: 0; }
+    .name { font-size: 16px; line-height: 1.5; font-weight: 600; }
+    .detail { color: #787774; font-size: 14px; line-height: 1.5; margin-top: 2px; }
+    .reserved {
+      display: none;
+      margin-top: 4px;
+      font-size: 13px;
+      color: #0f7b3d;
+      font-weight: 600;
+    }
+    .item.is-checked .name, .item.is-checked .detail { text-decoration: line-through; text-decoration-color: #a3a2a0; }
+    .item.is-checked .reserved { display: block; }
+    .error { color: #c0392b; font-size: 14px; margin: 0 0 16px; display: none; }
+    .stores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .store {
+      display: block;
+      background: #fff;
+      border: 1.5px solid #e8e2d4;
+      border-radius: 14px;
+      padding: 20px 12px 16px;
+      text-decoration: none;
+      color: #37352f;
+      text-align: center;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .store:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(55, 53, 47, 0.14);
+      border-color: #d8d2c2;
+    }
+    .logo-box {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-anker { font-weight: 800; letter-spacing: 0.22em; font-size: 26px; color: #111; }
+    .logo-amazon { font-weight: 700; font-size: 28px; color: #111; letter-spacing: -0.02em; line-height: 1; }
+    .logo-amazon svg { display: block; margin: 2px auto 0; }
+    .logo-bb {
+      background: #fff200;
+      color: #000;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      padding: 10px 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .store-name { margin-top: 14px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .back { margin-top: 44px; }
+    .back a {
+      color: #19b5ff;
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back a:hover { text-decoration: underline; }
+    .back .arrow { font-size: 26px; margin-right: 6px; }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+    @media (max-width: 640px) {
+      .stores { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="page">
+    <h1>Oh uh ok thanks ok thank you ok thanks thank you</h1>
+    <p class="status" id="status">loading uh okay okay</p>
+    <p class="error" id="error"></p>
+    <div id="list"></div>
+    <div class="stores">
+      <a class="store" href="https://www.anker.com/products/a1665-5k-ultra-slim-qi2-power-bank?utm_source=youtube&amp;utm_medium=influencer&amp;utm_content=AppleInsider&amp;utm_campaign=kol_2025_Anker_Nano_Launch_Wave2_&amp;utm_term=ZMKLCkF1RE" target="_blank" rel="noopener">
+        <div class="logo-box"><span class="logo-anker">ANKER</span></div>
+        <div class="store-name">Anker (no P.O. Box)</div>
+      </a>
+      <a class="store" href="https://www.amazon.com/dp/B0F8HXYD46" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <div>
+            <div class="logo-amazon">amazon</div>
+            <svg width="72" height="16" viewBox="0 0 72 16" aria-hidden="true"><path d="M3 3 Q 36 18 65 4" stroke="#ff9900" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 0 L 68 5 L 60 10 Z" fill="#ff9900"/></svg>
+          </div>
+        </div>
+        <div class="store-name">Amazon</div>
+      </a>
+      <a class="store" href="https://www.bestbuy.com/product/anker-nano-power-bank-ultra-slim-5000mah-magnetic-battery-pack-15w-max-ultra-fast-magsafe-compatible-portable-charger-golden/JJ858RS3GJ/sku/12354592" target="_blank" rel="noopener">
+        <div class="logo-box"><span class="logo-bb">BEST BUY</span></div>
+        <div class="store-name">Best buy</div>
+      </a>
+    </div>
+    <p class="back"><a href="https://joshryan.fyi/christmas2026.html"><span class="arrow">&larr;</span> Back</a></p>
+  </div>
+  <script>
+    var SUPABASE_URL = "https://pdggbgjlevadwuyhuzpc.supabase.co";
+    var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkZ2diZ2psZXZhZHd1eWh1enBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMxMTIsImV4cCI6MjExMTQ4OTExMn0.c8upqpck1zmnlPk51Y-TdVVzBuOB5um5abVqSVIw1Hs";
+
+    var ITEMS = [
+      { id: "nano-5k", name: "Anker Nano Power Bank (5K, MagGo, Slim)", detail: "5,000mAh magnetic power bank, 15W Qi2 wireless, 20W USB-C, 0.34 in thin, 4.3 oz. Snaps onto iPhone 14." }
+    ];
+
+    var state = {};
+    var toggling = false;
+    var listEl = document.getElementById("list");
+    var statusEl = document.getElementById("status");
+    var errorEl = document.getElementById("error");
+
+    function headers() {
+      return { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    }
+
+    function render() {
+      listEl.innerHTML = "";
+      ITEMS.forEach(function (item) {
+        var checked = !!state[item.id];
+        var row = document.createElement("div");
+        row.className = "item" + (checked ? " is-checked" : "");
+        var box = document.createElement("button");
+        box.className = "box" + (checked ? " checked" : "");
+        box.setAttribute("aria-label", (checked ? "Uncheck " : "Check ") + item.name);
+        box.addEventListener("click", function () { toggle(item.id, !checked, box); });
+        var body = document.createElement("div");
+        body.className = "body";
+        var name = document.createElement("div");
+        name.className = "name";
+        name.textContent = item.name;
+        var detail = document.createElement("div");
+        detail.className = "detail";
+        detail.textContent = item.detail;
+        var reserved = document.createElement("div");
+        reserved.className = "reserved";
+        reserved.textContent = "oh ok thanks ok thanks ok ok ok thank you i am thankful for you thank you";
+        body.appendChild(name);
+        body.appendChild(detail);
+        body.appendChild(reserved);
+        row.appendChild(box);
+        row.appendChild(body);
+        listEl.appendChild(row);
+      });
+    }
+
+    function fetchState() {
+      return fetch(SUPABASE_URL + "/rest/v1/christmas_checks?select=item_id,checked", { headers: headers() })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) {
+          var next = {};
+          rows.forEach(function (row) { next[row.item_id] = !!row.checked; });
+          state = next;
+          try { localStorage.setItem("christmas-checks", JSON.stringify(state)); } catch (e) {}
+          statusEl.textContent = "Updated just now cool";
+          errorEl.style.display = "none";
+          render();
+        });
+    }
+
+    function toggle(id, checked, el) {
+      var prev = !!state[id];
+      state[id] = checked;
+      toggling = true;
+      render();
+      if (checked && el) {
+        var r = el.getBoundingClientRect();
+        celebrate(r.left + r.width / 2, r.top + r.height / 2);
+      }
+      statusEl.textContent = "Saving\u2026";
+      fetch(SUPABASE_URL + "/rest/v1/christmas_checks?on_conflict=item_id", {
+        method: "POST",
+        headers: Object.assign(headers(), { "Prefer": "resolution=merge-duplicates" }),
+        body: JSON.stringify([{ item_id: id, checked: checked, updated_at: new Date().toISOString() }])
+      })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+        .then(function () { return fetchState(); })
+        .catch(function () {
+          state[id] = prev;
+          render();
+          errorEl.textContent = "ok so that didnt work, your internet probably bad yeah ok yeah the internet is bad oh no";
+          errorEl.style.display = "block";
+          statusEl.textContent = "";
+        })
+        .finally(function () { toggling = false; });
+    }
+
+    try {
+      var cached = JSON.parse(localStorage.getItem("christmas-checks") || "null");
+      if (cached) { state = cached; render(); statusEl.textContent = "loading uh okay okay"; }
+    } catch (e) {}
+    if (!Object.keys(state).length) { render(); }
+
+    fetchState().catch(function () {
+      errorEl.textContent = "Check-off is offline ok ok. The list still shows, but yeah, no, that's bad. Uh, fix it, please.";
+      errorEl.style.display = "block";
+      statusEl.textContent = "";
+      if (!Object.keys(state).length) { state = {}; render(); }
+      setTimeout(function () { fetchState().catch(function () {}); }, 5000);
+    });
+
+    setInterval(function () { if (!toggling) fetchState().catch(function () {}); }, 15000);
+
+    var partyCanvas = document.getElementById("confetti");
+    var partyCtx = partyCanvas.getContext("2d");
+    var partyColors = ["#d13438", "#0f7b3d", "#f2c94c", "#ffffff", "#e8a838", "#2e9e5b", "#7c5cff", "#ff5fa2"];
+    var confettiPieces = [];
+    var rockets = [];
+    var sparks = [];
+    var partyRunning = false;
+    function partyResize() { partyCanvas.width = window.innerWidth; partyCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", partyResize);
+    partyResize();
+    function partyReducedMotion() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    function burstConfetti(x, y) {
+      for (var i = 0; i < 90; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 2 + Math.random() * 7;
+        confettiPieces.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.2,
+          color: partyColors[Math.floor(Math.random() * partyColors.length)],
+          round: Math.random() < 0.5,
+          life: 1
+        });
+      }
+    }
+    function launchFirework() {
+      rockets.push({
+        x: partyCanvas.width * (0.15 + Math.random() * 0.7),
+        y: partyCanvas.height + 12,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -(11 + Math.random() * 3),
+        targetY: partyCanvas.height * (0.12 + Math.random() * 0.3),
+        color: partyColors[Math.floor(Math.random() * partyColors.length)]
+      });
+    }
+    function explodeFirework(x, y, color) {
+      for (var i = 0; i < 70; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 1 + Math.random() * 5;
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 2 + Math.random() * 2.5,
+          color: Math.random() < 0.7 ? color : partyColors[Math.floor(Math.random() * partyColors.length)],
+          life: 1
+        });
+      }
+    }
+    function celebrate(x, y) {
+      if (partyReducedMotion()) return;
+      burstConfetti(x, y);
+      launchFirework();
+      setTimeout(launchFirework, 250);
+      setTimeout(launchFirework, 500);
+      if (!partyRunning) { partyRunning = true; requestAnimationFrame(partyTick); }
+    }
+    function partyTick() {
+      partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height);
+      confettiPieces = confettiPieces.filter(function (p) { return p.y < partyCanvas.height + 20 && p.life > 0; });
+      confettiPieces.forEach(function (p) {
+        p.vy += 0.15;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.99;
+        p.rot += p.vr;
+        p.life -= 0.004;
+        partyCtx.save();
+        partyCtx.globalAlpha = Math.max(p.life, 0);
+        partyCtx.translate(p.x, p.y);
+        partyCtx.rotate(p.rot);
+        partyCtx.fillStyle = p.color;
+        if (p.round) { partyCtx.beginPath(); partyCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); partyCtx.fill(); }
+        else { partyCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+        partyCtx.restore();
+      });
+      var aliveRockets = [];
+      rockets.forEach(function (rk) {
+        rk.vy += 0.12;
+        rk.x += rk.vx;
+        rk.y += rk.vy;
+        if (rk.y <= rk.targetY || rk.vy >= -1) {
+          explodeFirework(rk.x, rk.y, rk.color);
+        } else {
+          aliveRockets.push(rk);
+          partyCtx.save();
+          partyCtx.fillStyle = rk.color;
+          partyCtx.beginPath();
+          partyCtx.arc(rk.x, rk.y, 3, 0, Math.PI * 2);
+          partyCtx.fill();
+          partyCtx.restore();
+        }
+      });
+      rockets = aliveRockets;
+      sparks = sparks.filter(function (s) { return s.life > 0; });
+      sparks.forEach(function (s) {
+        s.vy += 0.05;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.99;
+        s.vy *= 0.99;
+        s.life -= 0.012;
+        partyCtx.save();
+        partyCtx.globalAlpha = Math.max(s.life, 0);
+        partyCtx.fillStyle = s.color;
+        partyCtx.beginPath();
+        partyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        partyCtx.fill();
+        partyCtx.restore();
+      });
+      if (confettiPieces.length || rockets.length || sparks.length) { requestAnimationFrame(partyTick); }
+      else { partyRunning = false; partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height); }
+    }
+  </script>
+</body>
+</html>
