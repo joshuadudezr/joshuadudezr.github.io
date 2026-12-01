@@ -15,9 +15,9 @@
       -webkit-font-smoothing: antialiased;
     }
     .page { max-width: 708px; margin: 0 auto; padding: 48px 24px 64px; }
-    h1 { font-size: 40px; line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
-    .intro { color: #787774; font-size: 16px; line-height: 1.5; margin: 0 0 28px; }
-    .status { color: #9b9a97; font-size: 13px; margin: 0 0 20px; min-height: 18px; }
+    h1 { font-size: 2.5em; line-height: 1.2; margin: 0 0 8px; font-weight: 700; }
+    .intro { color: #787774; font-size: 1em; line-height: 1.5; margin: 0 0 28px; }
+    .status { color: #9b9a97; font-size: 0.8125em; margin: 0 0 20px; min-height: 18px; }
     .item {
       display: flex;
       gap: 12px;
@@ -50,36 +50,101 @@
       transform: rotate(45deg);
     }
     .body { flex: 1; min-width: 0; }
-    .name { font-size: 16px; line-height: 1.5; font-weight: 600; }
-    .detail { color: #787774; font-size: 14px; line-height: 1.5; margin-top: 2px; }
+    .name { font-size: 1em; line-height: 1.5; font-weight: 600; }
+    .detail { color: #787774; font-size: 0.875em; line-height: 1.5; margin-top: 2px; }
     .link { margin-top: 2px; }
-    .link a { color: #0b57d0; font-size: 14px; text-decoration: none; }
+    .link a { color: var(--accent); font-size: 0.875em; text-decoration: none; }
     .link a:hover { text-decoration: underline; }
     .reserved {
       display: none;
       margin-top: 4px;
-      font-size: 13px;
+      font-size: 0.8125em;
       color: #0f7b3d;
       font-weight: 600;
     }
     .item.is-checked .name, .item.is-checked .detail { text-decoration: line-through; text-decoration-color: #a3a2a0; }
     .item.is-checked .reserved { display: block; }
-    .foot { color: #9b9a97; font-size: 13px; line-height: 1.5; margin-top: 28px; }
-    .error { color: #c0392b; font-size: 14px; margin: 0 0 16px; display: none; }
-    .retry { display: none; margin: 0 0 16px; padding: 6px 14px; border: 1.5px solid #37352f; border-radius: 6px; background: #fff; color: #37352f; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .foot { color: #9b9a97; font-size: 0.8125em; line-height: 1.5; margin-top: 28px; }
+    .error { color: #c0392b; font-size: 0.875em; margin: 0 0 16px; display: none; }
+    .retry { display: none; margin: 0 0 16px; padding: 6px 14px; border: 1.5px solid #37352f; border-radius: 6px; background: #fff; color: #37352f; font-size: 0.875em; font-weight: 600; cursor: pointer; }
     #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+    :root { --accent: #0b57d0; }
+    #settingsBtn {
+      position: absolute; top: 48px; right: 24px;
+      padding: 6px 12px; border: 1.5px solid #b6b5b2; border-radius: 6px;
+      background: #fff; color: #37352f; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    #settingsBtn:hover { border-color: #37352f; }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .countdown { color: #787774; font-size: 0.875em; margin: 0 0 20px; }
+    .progress-wrap { margin: 0 0 20px; }
+    .progress-bar { height: 8px; background: #ececea; border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width 0.3s; }
+    .progress-text { display: block; margin-top: 6px; color: #787774; font-size: 0.8125em; }
+    #settingsOverlay {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.4);
+      align-items: flex-start; justify-content: center; padding: 40px 16px;
+    }
+    #settingsModal {
+      background: #fff; color: #37352f; border-radius: 12px;
+      width: 100%; max-width: 480px; max-height: 80vh; overflow-y: auto;
+      padding: 20px 24px 24px;
+    }
+    #settingsModal h2 { margin: 0 0 8px; font-size: 20px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #ececea; }
+    .setting-label { font-size: 15px; }
+    .setting-row select, .setting-row input[type="text"] { font-size: 14px; padding: 4px 8px; border: 1.5px solid #b6b5b2; border-radius: 6px; background: #fff; color: #37352f; max-width: 180px; }
+    .setting-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .setting-row input[type="color"] { width: 40px; height: 28px; padding: 0; border: 1.5px solid #b6b5b2; border-radius: 6px; background: #fff; cursor: pointer; }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; }
+    .slider-val { font-size: 13px; color: #787774; min-width: 32px; }
+    #settingsClose { margin-top: 16px; padding: 6px 14px; border: 1.5px solid #37352f; border-radius: 6px; background: #fff; color: #37352f; font-size: 14px; font-weight: 600; cursor: pointer; }
+    body.dark { background: #191919; color: #e8e6e3; }
+    body.dark .intro, body.dark .detail, body.dark .countdown, body.dark .progress-text { color: #a3a2a0; }
+    body.dark .status, body.dark .foot { color: #7a7976; }
+    body.dark .item { border-top-color: #2e2e2e; }
+    body.dark .item:last-of-type { border-bottom-color: #2e2e2e; }
+    body.dark .box { background: #191919; border-color: #6b6a67; }
+    body.dark .box:hover { border-color: #e8e6e3; }
+    body.dark .box.checked { background: #e8e6e3; border-color: #e8e6e3; }
+    body.dark .box.checked::after { border-color: #191919; }
+    body.dark .link a { color: #8ab4f8; }
+    body.dark #settingsBtn { background: #191919; color: #e8e6e3; border-color: #6b6a67; }
+    body.dark #settingsBtn:hover { border-color: #e8e6e3; }
+    body.dark #settingsModal { background: #242424; color: #e8e6e3; }
+    body.dark .setting-row { border-top-color: #2e2e2e; }
+    body.dark .setting-row select, body.dark .setting-row input[type="text"] { background: #191919; color: #e8e6e3; border-color: #6b6a67; }
+    body.dark .setting-row input[type="color"] { background: #191919; border-color: #6b6a67; }
+    body.dark #settingsClose { background: #242424; color: #e8e6e3; border-color: #e8e6e3; }
+    body.dark .progress-bar { background: #2e2e2e; }
+    body.dark .retry { background: #191919; color: #e8e6e3; border-color: #e8e6e3; }
   </style>
 </head>
 <body>
   <canvas id="confetti"></canvas>
+  <canvas id="snow"></canvas>
   <div class="page">
-    <h1>&#127876; Christmas</h1>
+    <button id="settingsBtn" type="button" aria-label="Settings">&#9881;&#65039; Settings</button>
+    <h1><span id="santaHat" hidden>&#127877;</span>&#127876; Christmas</h1>
     <p class="intro">Check the box next to the thing, seems pretty straightforward.</p>
     <p class="status" id="status">loading uh okay okay</p>
     <p class="error" id="error"></p>
     <button id="retry" class="retry" type="button">try again</button>
+    <p class="countdown" id="countdown"></p>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-text" id="progressText"></span>
+    </div>
     <div id="list"></div>
     <p class="foot">oh ok so thats cool</p>
+  </div>
+  <div id="settingsOverlay">
+    <div id="settingsModal" role="dialog" aria-label="Settings">
+      <h2>Settings</h2>
+      <div id="settingsList"></div>
+      <button id="settingsClose" type="button">Close</button>
+    </div>
   </div>
   <script>
     var SUPABASE_URL = "https://pdggbgjlevadwuyhuzpc.supabase.co";
@@ -92,6 +157,204 @@
       { id: "nano-5k", name: "Anker Nano Power Bank (5K, MagGo, Slim), $42.99", detail: "5,000mAh magnetic power bank, 15W Qi2 wireless, 20W USB-C, 0.34 in thin, 4.3 oz. Snaps onto iPhone 14.", link: "https://joshryan.fyi/ok", linkText: "See stores" },
       { id: "vibrant-leaves-stamps", name: "USPS Vibrant Leaves Postcard Stamps (sheet of 20), $13", detail: "Postcard stamps, 5 leaf designs, 65 cents each. For sending postcards.", link: "https://store.usps.com/store/product/buy-stamps/vibrant-leaves-postcard-stamps-S_124104", linkText: "USPS Store" }
     ];
+
+    /* ---- settings popup: 16 settings, saved in this browser, most-used float to the top ---- */
+    var SETTING_DEFS = [
+      { key: "darkMode", label: "Dark mode", type: "toggle", def: false },
+      { key: "snow", label: "Snowfall", type: "toggle", def: true },
+      { key: "snowAmount", label: "Snowfall amount", type: "select", def: "light", options: [["light", "Light"], ["heavy", "Heavy"]] },
+      { key: "bgColor", label: "Background color", type: "color", def: "#ffffff" },
+      { key: "bgImage", label: "Background image URL", type: "text", def: "", placeholder: "https://..." },
+      { key: "font", label: "Font", type: "select", def: "default", options: [["default", "Default"], ["serif", "Serif"], ["mono", "Monospace"]] },
+      { key: "fontSize", label: "Font size", type: "slider", def: 16, min: 14, max: 20, step: 1 },
+      { key: "accent", label: "Accent color", type: "color", def: "#0b57d0" },
+      { key: "fireworks", label: "Fireworks", type: "toggle", def: true },
+      { key: "bigCelebrate", label: "Bigger celebration when everything is checked", type: "toggle", def: true },
+      { key: "confettiShape", label: "Confetti shape", type: "select", def: "mixed", options: [["mixed", "Mixed"], ["circles", "Circles"], ["squares", "Squares"], ["stars", "Stars"]] },
+      { key: "progress", label: "Progress bar", type: "toggle", def: true },
+      { key: "countdown", label: "Countdown to Christmas", type: "toggle", def: true },
+      { key: "sort", label: "Sort items", type: "select", def: "original", options: [["original", "Original order"], ["price", "Price, low to high"], ["name", "Name, A to Z"]] },
+      { key: "santaHat", label: "Santa hat on the title", type: "toggle", def: true },
+      { key: "hideUpdated", label: "Hide the \"Updated just now\" line", type: "toggle", def: true }
+    ];
+    SETTING_DEFS.forEach(function (d, i) { d.order = i; });
+    var SETTINGS_KEY = "christmas-settings";
+    var SETTINGS_USE_KEY = "christmas-settings-use";
+    function defaultSettings() {
+      var o = {};
+      SETTING_DEFS.forEach(function (d) { o[d.key] = d.def; });
+      return o;
+    }
+    var settings = defaultSettings();
+    var settingsUse = {};
+    try { settings = Object.assign(defaultSettings(), JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); } catch (e) {}
+    try { settingsUse = JSON.parse(localStorage.getItem(SETTINGS_USE_KEY) || "{}"); } catch (e) {}
+    function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+    function saveSettingsUse() { try { localStorage.setItem(SETTINGS_USE_KEY, JSON.stringify(settingsUse)); } catch (e) {} }
+    function bumpUse(key) { settingsUse[key] = (settingsUse[key] || 0) + 1; saveSettingsUse(); }
+    function sortedDefs() {
+      return SETTING_DEFS.slice().sort(function (a, b) {
+        var ua = settingsUse[a.key] || 0, ub = settingsUse[b.key] || 0;
+        if (ub !== ua) return ub - ua;
+        return a.order - b.order;
+      });
+    }
+    var pageEl = document.querySelector(".page");
+    var progressWrapEl = document.getElementById("progressWrap");
+    var progressFillEl = document.getElementById("progressFill");
+    var progressTextEl = document.getElementById("progressText");
+    var countdownEl = document.getElementById("countdown");
+    var santaHatEl = document.getElementById("santaHat");
+    var settingsOverlayEl = document.getElementById("settingsOverlay");
+    var settingsListEl = document.getElementById("settingsList");
+    var settingsBtnEl = document.getElementById("settingsBtn");
+    var settingsCloseEl = document.getElementById("settingsClose");
+
+    function setStatus(text) {
+      statusEl.textContent = text;
+      statusEl.style.display = (settings.hideUpdated && text === "Updated just now cool") ? "none" : "";
+    }
+    function priceOf(item) {
+      var m = item.name.match(/\$([\d.]+)/);
+      return m ? parseFloat(m[1]) : 0;
+    }
+    function getSortedItems() {
+      var items = ITEMS.slice();
+      if (settings.sort === "price") items.sort(function (a, b) { return priceOf(a) - priceOf(b); });
+      else if (settings.sort === "name") items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      return items;
+    }
+    function updateProgress() {
+      var done = ITEMS.filter(function (it) { return state[it.id]; }).length;
+      progressFillEl.style.width = Math.round(done / ITEMS.length * 100) + "%";
+      progressTextEl.textContent = done + " of " + ITEMS.length + " checked";
+    }
+    function updateCountdown() {
+      var now = new Date();
+      var year = now.getFullYear();
+      var xmas = new Date(year, 11, 25);
+      if (now > xmas) xmas = new Date(year + 1, 11, 25);
+      var days = Math.ceil((xmas - now) / 86400000);
+      countdownEl.textContent = days === 0 ? "Merry Christmas! It's today!" : days === 1 ? "1 day until Christmas" : days + " days until Christmas";
+    }
+    function applySettings() {
+      document.body.classList.toggle("dark", !!settings.darkMode);
+      if (settings.bgColor && settings.bgColor.toLowerCase() !== "#ffffff") document.body.style.background = settings.bgColor;
+      else document.body.style.background = "";
+      document.body.style.backgroundImage = settings.bgImage ? "url(\"" + settings.bgImage + "\")" : "";
+      document.body.style.backgroundSize = settings.bgImage ? "cover" : "";
+      document.body.style.backgroundAttachment = settings.bgImage ? "fixed" : "";
+      document.body.style.fontFamily = settings.font === "serif" ? "Georgia, 'Times New Roman', serif" : settings.font === "mono" ? "ui-monospace, SFMono-Regular, Menlo, monospace" : "";
+      pageEl.style.fontSize = (settings.fontSize || 16) + "px";
+      document.documentElement.style.setProperty("--accent", settings.accent || "#0b57d0");
+      progressWrapEl.style.display = settings.progress ? "" : "none";
+      countdownEl.style.display = settings.countdown ? "" : "none";
+      santaHatEl.hidden = !settings.santaHat;
+      updateProgress();
+      updateCountdown();
+      setStatus(statusEl.textContent);
+      if (settings.snow) startSnow(); else stopSnow();
+      render();
+    }
+
+    /* ---- snow ---- */
+    var snowCanvas = document.getElementById("snow");
+    var snowCtx = snowCanvas.getContext("2d");
+    var snowflakes = [];
+    var snowRunning = false;
+    function snowResize() { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", snowResize);
+    snowResize();
+    function snowCount() { return settings.snowAmount === "heavy" ? 120 : 40; }
+    function makeFlake() {
+      return { x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height, r: 1 + Math.random() * 3, speed: 0.4 + Math.random() * 1.1, drift: (Math.random() - 0.5) * 0.6 };
+    }
+    function startSnow() {
+      if (snowRunning) { while (snowflakes.length < snowCount()) snowflakes.push(makeFlake()); snowflakes.length = snowCount(); return; }
+      snowflakes = [];
+      for (var i = 0; i < snowCount(); i++) snowflakes.push(makeFlake());
+      snowRunning = true;
+      requestAnimationFrame(snowTick);
+    }
+    function stopSnow() { snowRunning = false; snowflakes = []; snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height); }
+    function snowTick() {
+      if (!snowRunning) return;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCtx.fillStyle = "rgba(190, 215, 245, 0.9)";
+      snowflakes.forEach(function (f) {
+        f.y += f.speed;
+        f.x += f.drift + Math.sin(f.y / 40) * 0.3;
+        if (f.y > snowCanvas.height + 4) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fill();
+      });
+      requestAnimationFrame(snowTick);
+    }
+
+    /* ---- settings popup ---- */
+    function renderSettings() {
+      settingsListEl.innerHTML = "";
+      sortedDefs().forEach(function (def) {
+        var row = document.createElement("div");
+        row.className = "setting-row";
+        var label = document.createElement("label");
+        label.className = "setting-label";
+        label.textContent = def.label;
+        var control;
+        if (def.type === "toggle") {
+          control = document.createElement("input");
+          control.type = "checkbox";
+          control.checked = !!settings[def.key];
+          control.addEventListener("change", function () { settings[def.key] = control.checked; saveSettings(); bumpUse(def.key); applySettings(); renderSettings(); });
+        } else if (def.type === "select") {
+          control = document.createElement("select");
+          def.options.forEach(function (opt) {
+            var o = document.createElement("option");
+            o.value = opt[0]; o.textContent = opt[1];
+            control.appendChild(o);
+          });
+          control.value = settings[def.key];
+          control.addEventListener("change", function () { settings[def.key] = control.value; saveSettings(); bumpUse(def.key); applySettings(); renderSettings(); });
+        } else if (def.type === "slider") {
+          var wrap = document.createElement("span");
+          wrap.className = "slider-wrap";
+          control = document.createElement("input");
+          control.type = "range";
+          control.min = def.min; control.max = def.max; control.step = def.step || 1;
+          control.value = settings[def.key];
+          var val = document.createElement("span");
+          val.className = "slider-val";
+          val.textContent = settings[def.key] + "px";
+          control.addEventListener("input", function () { settings[def.key] = Number(control.value); val.textContent = control.value + "px"; saveSettings(); applySettings(); });
+          control.addEventListener("change", function () { bumpUse(def.key); renderSettings(); });
+          wrap.appendChild(control);
+          wrap.appendChild(val);
+          control = wrap;
+        } else if (def.type === "color") {
+          control = document.createElement("input");
+          control.type = "color";
+          control.value = settings[def.key];
+          control.addEventListener("input", function () { settings[def.key] = control.value; saveSettings(); applySettings(); });
+          control.addEventListener("change", function () { bumpUse(def.key); renderSettings(); });
+        } else {
+          control = document.createElement("input");
+          control.type = "text";
+          control.placeholder = def.placeholder || "";
+          control.value = settings[def.key];
+          control.addEventListener("change", function () { settings[def.key] = control.value; saveSettings(); bumpUse(def.key); applySettings(); renderSettings(); });
+        }
+        row.appendChild(label);
+        row.appendChild(control);
+        settingsListEl.appendChild(row);
+      });
+    }
+    function openSettings() { renderSettings(); settingsOverlayEl.style.display = "flex"; }
+    function closeSettings() { settingsOverlayEl.style.display = "none"; }
+    settingsBtnEl.addEventListener("click", openSettings);
+    settingsCloseEl.addEventListener("click", closeSettings);
+    settingsOverlayEl.addEventListener("click", function (e) { if (e.target === settingsOverlayEl) closeSettings(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSettings(); });
 
     var state = {};
     var toggling = false;
@@ -106,7 +369,7 @@
 
     function render() {
       listEl.innerHTML = "";
-      ITEMS.forEach(function (item) {
+      getSortedItems().forEach(function (item) {
         var checked = !!state[item.id];
         var row = document.createElement("div");
         row.className = "item" + (checked ? " is-checked" : "");
@@ -141,6 +404,7 @@
         row.appendChild(body);
         listEl.appendChild(row);
       });
+      updateProgress();
     }
 
     function fetchState() {
@@ -153,7 +417,7 @@
           rows.forEach(function (row) { next[row.item_id] = !!row.checked; });
           state = next;
           try { localStorage.setItem("christmas-checks", JSON.stringify(state)); } catch (e) {}
-          statusEl.textContent = "Updated just now cool";
+          setStatus("Updated just now cool");
           errorEl.style.display = "none";
           retryEl.style.display = "none";
           render();
@@ -174,7 +438,10 @@
         var r = el.getBoundingClientRect();
         celebrate(r.left + r.width / 2, r.top + r.height / 2);
       }
-      statusEl.textContent = "Saving\u2026";
+      if (checked && settings.bigCelebrate && ITEMS.every(function (it) { return state[it.id]; })) {
+        setTimeout(bigCelebrate, 350);
+      }
+      setStatus("Saving\u2026");
       var saveController = new AbortController();
       var saveTimer = setTimeout(function () { saveController.abort(); }, 10000);
       fetch(SUPABASE_URL + "/rest/v1/christmas_checks?on_conflict=item_id", {
@@ -193,14 +460,14 @@
           errorEl.textContent = "ok so that didnt work (" + reason + "), try again";
           errorEl.style.display = "block";
           retryEl.style.display = "inline-block";
-          statusEl.textContent = "";
+          setStatus("");
         })
         .finally(function () { toggling = false; });
     }
 
     try {
       var cached = JSON.parse(localStorage.getItem("christmas-checks") || "null");
-      if (cached) { state = cached; render(); statusEl.textContent = "loading uh okay okay"; }
+      if (cached) { state = cached; render(); setStatus("loading uh okay okay"); }
     } catch (e) {}
     if (!Object.keys(state).length) { render(); }
 
@@ -209,15 +476,16 @@
       errorEl.textContent = "Check-off is offline ok ok (" + reason + "). The list still shows, but yeah, no, that's bad. Uh, fix it, please.";
       errorEl.style.display = "block";
       retryEl.style.display = "inline-block";
-      statusEl.textContent = "";
+      setStatus("");
       if (!Object.keys(state).length) { state = {}; render(); }
     }
     retryEl.addEventListener("click", function () {
       errorEl.style.display = "none";
       retryEl.style.display = "none";
-      statusEl.textContent = "loading uh okay okay";
+      setStatus("loading uh okay okay");
       fetchState().catch(showLoadError);
     });
+    applySettings();
     fetchState().catch(showLoadError);
 
     setInterval(function () { if (!toggling) fetchState().catch(function () {}); }, 15000);
@@ -233,6 +501,26 @@
     window.addEventListener("resize", partyResize);
     partyResize();
     function partyReducedMotion() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    function confettiShapeForPiece() {
+      var s = settings.confettiShape;
+      if (s === "circles") return "circle";
+      if (s === "squares") return "square";
+      if (s === "stars") return "star";
+      return Math.random() < 0.5 ? "circle" : "square";
+    }
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+      var rot = -Math.PI / 2;
+      var step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+      for (var i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot + step) * innerR, cy + Math.sin(rot + step) * innerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+      }
+      ctx.closePath();
+    }
     function burstConfetti(x, y) {
       for (var i = 0; i < 90; i++) {
         var angle = Math.random() * Math.PI * 2;
@@ -246,7 +534,7 @@
           rot: Math.random() * Math.PI,
           vr: (Math.random() - 0.5) * 0.2,
           color: partyColors[Math.floor(Math.random() * partyColors.length)],
-          round: Math.random() < 0.5,
+          shape: confettiShapeForPiece(),
           life: 1
         });
       }
@@ -278,10 +566,28 @@
     function celebrate(x, y) {
       if (partyReducedMotion()) return;
       burstConfetti(x, y);
-      launchFirework();
-      setTimeout(launchFirework, 250);
-      setTimeout(launchFirework, 500);
+      if (settings.fireworks) {
+        launchFirework();
+        setTimeout(launchFirework, 250);
+        setTimeout(launchFirework, 500);
+      }
+      startParty();
+    }
+    function startParty() {
       if (!partyRunning) { partyRunning = true; requestAnimationFrame(partyTick); }
+    }
+    function bigCelebrate() {
+      if (partyReducedMotion()) return;
+      var w = partyCanvas.width, h = partyCanvas.height;
+      burstConfetti(w * 0.25, h * 0.3);
+      burstConfetti(w * 0.5, h * 0.2);
+      burstConfetti(w * 0.75, h * 0.3);
+      if (settings.fireworks) {
+        launchFirework(); launchFirework(); launchFirework();
+        setTimeout(launchFirework, 300);
+        setTimeout(launchFirework, 600);
+      }
+      startParty();
     }
     function partyTick() {
       partyCtx.clearRect(0, 0, partyCanvas.width, partyCanvas.height);
@@ -298,7 +604,8 @@
         partyCtx.translate(p.x, p.y);
         partyCtx.rotate(p.rot);
         partyCtx.fillStyle = p.color;
-        if (p.round) { partyCtx.beginPath(); partyCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); partyCtx.fill(); }
+        if (p.shape === "star") { drawStar(partyCtx, 0, 0, 5, p.w / 2, p.w / 4); partyCtx.fill(); }
+        else if (p.shape === "circle") { partyCtx.beginPath(); partyCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); partyCtx.fill(); }
         else { partyCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
         partyCtx.restore();
       });
