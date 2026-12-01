@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" id="themeColorMeta" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Josh josh josh</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #ffffff;
+      --text: #1f1e1b;
+      --muted: #5c5b57;
+      --subtle: #6e6d69;
+      --border: rgba(31, 30, 27, 0.12);
+      --control-border: rgba(31, 30, 27, 0.28);
+      --btn-bg: rgba(31, 30, 27, 0.04);
+      --btn-hover-bg: rgba(31, 30, 27, 0.09);
+      --accent: #0b57d0;
+      --accent-text: #ffffff;
+      --modal-accent: #0b57d0;
+      --link-color: #0b57d0;
+      --reserved: #0d6e35;
+      --error: #b91c1c;
+      --check-bg: #1f1e1b;
+      --check-mark: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --progress-track: rgba(31, 30, 27, 0.12);
+
+      /* Modal theme tokens (kept crisp regardless of custom page background) */
+      --modal-bg: #ffffff;
+      --modal-elevated: #f3f3f2;
+      --modal-hover: #f7f7f6;
+      --modal-text: #1c1917;
+      --modal-muted: #57534e;
+      --modal-border: #e7e5e4;
+      --modal-input-bg: #ffffff;
+      --modal-input-border: #d6d3d1;
+      --modal-warn: #b45309;
+      --modal-warn-bg: #fef3c7;
+      --modal-warn-border: #fde68a;
+      --switch-off: #d6d3d1;
+
+      /* Codex slider card tokens */
+      --codex-card-bg: #f6f6f7;
+      --codex-track-bg: #e5e5ea;
+      --codex-dot: rgba(28, 25, 23, 0.26);
+      --codex-border: rgba(28, 25, 23, 0.1);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+    body.dark {
+      --modal-bg: #1c1c1e;
+      --modal-elevated: #27272a;
+      --modal-hover: #242427;
+      --modal-text: #f4f4f5;
+      --modal-muted: #a1a1aa;
+      --modal-border: #2e2e32;
+      --modal-input-bg: #141416;
+      --modal-input-border: #3f3f46;
+      --modal-warn: #fbbf24;
+      --modal-warn-bg: rgba(251, 191, 36, 0.12);
+      --modal-warn-border: rgba(251, 191, 36, 0.28);
+      --switch-off: #3f3f46;
+
+      --codex-card-bg: #141417;
+      --codex-track-bg: #26262b;
+      --codex-dot: rgba(255, 255, 255, 0.28);
+      --codex-border: rgba(255, 255, 255, 0.1);
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background-color: var(--bg);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    body.modal-open { overflow: hidden; }
+    button, a, input, select { touch-action: manipulation; }
+
+    /* Dedicated fixed background image layer (prevents iOS Safari fixed-bg glitches) */
+    #bgLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: none;
+    }
+    body.has-bg-image #bgLayer { display: block; }
+
+    .page {
+      position: relative;
+      z-index: 10;
+      max-width: 720px;
+      margin: 0 auto;
+      padding:
+        calc(44px + var(--safe-top))
+        calc(24px + var(--safe-right))
+        calc(64px + var(--safe-bottom))
+        calc(24px + var(--safe-left));
+      overflow-wrap: anywhere;
+    }
+    body.has-bg-image .page {
+      margin-top: calc(20px + var(--safe-top));
+      margin-bottom: calc(20px + var(--safe-bottom));
+      padding: 36px 24px 48px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.75em, 5vw, 2.5em);
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 700;
+    }
+    .intro { color: var(--muted); font-size: 1em; line-height: 1.5; margin: 0 0 22px; }
+    .status { color: var(--subtle); font-size: 0.8125em; margin: 0 0 14px; min-height: 18px; }
+    .item {
+      display: flex;
+      gap: 14px;
+      padding: 13px 4px;
+      border-top: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .item:last-of-type { border-bottom: 1px solid var(--border); }
+    .box {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border: 1.5px solid var(--control-border);
+      border-radius: 5px;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+      transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    @media (pointer: coarse) {
+      .box::before {
+        content: "";
+        position: absolute;
+        inset: -12px;
+      }
+    }
+    @media (hover: hover) {
+      .box:hover:not(:disabled) { border-color: var(--text); }
+      .link a:hover { text-decoration: underline; }
+      .btn:hover { background: var(--btn-hover-bg); border-color: var(--text); }
+      .icon-close:hover { background: var(--modal-border); color: var(--modal-text); }
+      .tab-btn:hover { color: var(--modal-text); }
+      .setting-row:hover { background: var(--modal-hover); }
+      .setting-row:hover::before,
+      .setting-row:hover + .setting-row::before { opacity: 0; }
+      .setting-row.is-codex-row:hover { background: transparent; }
+      .codex-step-btn:hover:not(:disabled) { background: var(--modal-border); color: var(--modal-text); }
+      .modal-control-select:hover,
+      .modal-control-text:hover { border-color: var(--modal-muted); }
+      .text-clear:hover,
+      .color-clear:hover { background: var(--modal-border); color: var(--modal-text); }
+      .modal-btn-ghost:hover { background: var(--modal-elevated); color: var(--modal-text); }
+      .modal-btn-primary:hover { opacity: 0.9; }
+    }
+    .box:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 2px;
+    }
+    .box:disabled { cursor: wait; opacity: 0.5; }
+    .box.checked { background: var(--check-bg); border-color: var(--check-bg); }
+    .box.checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid var(--check-mark);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .body { flex: 1; min-width: 0; }
+    .name { font-size: 1em; line-height: 1.45; font-weight: 600; }
+    .detail { color: var(--muted); font-size: 0.875em; line-height: 1.5; margin-top: 3px; }
+    .link { margin-top: 5px; }
+    .link a {
+      display: inline-block;
+      padding: 2px 0;
+      color: var(--link-color);
+      font-size: 0.875em;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .reserved {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.8125em;
+      color: var(--reserved);
+      font-weight: 600;
+    }
+    .item.is-checked .name,
+    .item.is-checked .detail {
+      text-decoration: line-through;
+      text-decoration-color: var(--muted);
+    }
+    .item.is-checked .reserved { display: block; }
+    .foot { color: var(--subtle); font-size: 0.8125em; line-height: 1.5; margin-top: 28px; }
+    .error { color: var(--error); font-size: 0.875em; font-weight: 500; margin: 0 0 12px; display: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--control-border);
+      border-radius: 9px;
+      background: var(--btn-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-strong { border-color: var(--text); }
+    .retry { display: none; margin: 0 0 16px; font-size: 0.875em; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+    .countdown { color: var(--muted); font-size: 0.875em; font-weight: 500; margin: 0 0 18px; }
+    .progress-wrap { margin: 0 0 22px; }
+    .progress-bar { height: 8px; background: var(--progress-track); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: var(--link-color); border-radius: 999px; transition: width 0.3s ease; }
+    .progress-text { display: block; margin-top: 6px; color: var(--muted); font-size: 0.8125em; }
+
+    /* ---- Settings Modal (Centered on Tablet/Desktop, Bottom Sheet on Mobile) ---- */
+    #settingsOverlay {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(20px + var(--safe-top))
+        calc(16px + var(--safe-right))
+        calc(20px + var(--safe-bottom))
+        calc(16px + var(--safe-left));
+      animation: fadeIn 0.16s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sheetUp {
+      from { opacity: 0.5; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #settingsModal {
+      background: var(--modal-bg);
+      color: var(--modal-text);
+      border: 1px solid var(--modal-border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: min(86dvh, 660px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      animation: popIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .sheet-handle { display: none; }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px 12px;
+      flex-shrink: 0;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .icon-close {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: var(--modal-elevated);
+      color: var(--modal-muted);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    /* Segmented tab bar */
+    .tab-bar-wrap {
+      padding: 0 22px 14px;
+      border-bottom: 1px solid var(--modal-border);
+      flex-shrink: 0;
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--modal-elevated);
+    }
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 8px 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--modal-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--modal-bg);
+      color: var(--modal-text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--modal-accent);
+      flex: 0 0 auto;
+    }
+
+    /* Stable height scrollable body across tabs, flexible on short landscape screens */
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: min(370px, 46dvh);
+      max-height: 58dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--modal-input-border) transparent;
+    }
+
+    .motion-notice {
+      margin: 2px 8px 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--modal-warn);
+      background: var(--modal-warn-bg);
+      border: 1px solid var(--modal-warn-border);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 10px;
+      border-radius: 10px;
+      transition: background-color 0.12s ease;
+    }
+    .setting-row + .setting-row { position: relative; }
+    .setting-row + .setting-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10px;
+      right: 10px;
+      height: 1px;
+      background: var(--modal-border);
+      opacity: 0.6;
+    }
+
+    /* Indented child row (snowfall size under snowfall) */
+    .setting-row.is-child {
+      padding-left: 26px;
+      position: relative;
+    }
+    .setting-row.is-child::before { display: none; }
+    .setting-row.is-child::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 4px;
+      bottom: 8px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--modal-border);
+    }
+    .setting-row.is-codex-row {
+      display: block;
+      padding-top: 4px;
+      padding-bottom: 12px;
+    }
+    .setting-row.is-muted .setting-label { color: var(--modal-muted); }
+
+    .setting-label {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--modal-text);
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ---- Codex-inspired Thinking Level Slider ---- */
+    .codex-card {
+      background: var(--codex-card-bg);
+      border: 1px solid var(--codex-border);
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .codex-top {
+      display: grid;
+      grid-template-columns: 32px 1fr 32px;
+      align-items: center;
+      gap: 8px;
+    }
+    .codex-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--modal-muted);
+      font-size: 17px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+    }
+    .codex-step-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .codex-meta {
+      text-align: center;
+      min-width: 0;
+    }
+    .codex-level {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--modal-text);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+    .codex-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--modal-muted);
+      cursor: pointer;
+    }
+    .codex-track {
+      --t: 0;
+      --fill-start: #3b82f6;
+      --fill-end: #2563eb;
+      --glow: rgba(59, 130, 246, 0.26);
+      position: relative;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--codex-track-bg);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    .codex-track.is-dragging { cursor: grabbing; }
+    .codex-track:focus-within {
+      outline: 2px solid var(--modal-accent);
+      outline-offset: 2px;
+    }
+    .codex-dots {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .codex-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--codex-dot);
+    }
+    .codex-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: calc(36px + var(--t) * (100% - 36px));
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--fill-start), var(--fill-end));
+      box-shadow: 0 0 14px var(--glow);
+      pointer-events: none;
+      transition: width 0.14s cubic-bezier(0.2, 0.9, 0.3, 1), background 0.18s ease;
+    }
+    .codex-thumb {
+      position: absolute;
+      top: 3px;
+      left: calc(3px + var(--t) * (100% - 36px));
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      pointer-events: none;
+      transition: left 0.14s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.12s ease;
+    }
+    .codex-track.is-dragging .codex-fill,
+    .codex-track.is-dragging .codex-thumb {
+      transition: none;
+    }
+    .codex-track.is-dragging .codex-thumb {
+      transform: scale(0.94);
+    }
+    .codex-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Switch toggle */
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 auto;
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--switch-off);
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+      margin: 0;
+      border: none;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .switch:checked { background: var(--accent); }
+    .switch:checked::after { transform: translateX(18px); }
+
+    /* Select & text inputs */
+    .modal-control-select,
+    .modal-control-text {
+      font-family: inherit;
+      font-size: 14px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid var(--modal-input-border);
+      border-radius: 8px;
+      background: var(--modal-input-bg);
+      color: var(--modal-text);
+      transition: border-color 0.15s;
+    }
+    .modal-control-select {
+      min-width: 152px;
+      max-width: 200px;
+      cursor: pointer;
+    }
+    .url-field-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .text-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 200px;
+    }
+    .text-input-box .modal-control-text {
+      width: 100%;
+      padding-right: 32px;
+    }
+    .text-input-box.is-invalid .modal-control-text { border-color: var(--modal-warn); }
+    .text-clear {
+      position: absolute;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--modal-elevated);
+      color: var(--modal-muted);
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .field-warn {
+      font-size: 11.5px;
+      color: var(--modal-warn);
+      text-align: right;
+    }
+
+    /* Standard slider (Font size) */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 124px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--modal-border);
+      cursor: pointer;
+    }
+    .modal-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--modal-bg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    .modal-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--modal-bg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    .slider-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--modal-text);
+      background: var(--modal-elevated);
+      padding: 4px 8px;
+      border-radius: 6px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* Color picker pill */
+    .color-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 4px 8px 4px 5px;
+      border: 1px solid var(--modal-input-border);
+      border-radius: 9px;
+      background: var(--modal-input-bg);
+    }
+    .color-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--modal-border);
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .color-input::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-input::-webkit-color-swatch { border: none; border-radius: 5px; }
+    .color-input::-moz-color-swatch { border: none; border-radius: 5px; }
+    .color-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--modal-muted);
+      min-width: 56px;
+    }
+    .color-clear {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--modal-elevated);
+      color: var(--modal-muted);
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Modal footer */
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--modal-border);
+      background: var(--modal-bg);
+      flex-shrink: 0;
+    }
+    .modal-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+    .modal-btn-ghost {
+      background: transparent;
+      color: var(--modal-muted);
+      border-color: var(--modal-input-border);
+    }
+    .modal-btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      min-width: 90px;
+    }
+
+    /* Prevent iOS Safari input auto-zoom on touchscreens */
+    @media (pointer: coarse) {
+      .modal-control-select,
+      .modal-control-text {
+        font-size: 16px;
+        min-height: 40px;
+      }
+      .btn { min-height: 42px; }
+      .codex-track { height: 40px; }
+      .codex-fill { width: calc(40px + var(--t) * (100% - 40px)); }
+      .codex-thumb {
+        width: 34px;
+        height: 34px;
+        left: calc(3px + var(--t) * (100% - 40px));
+      }
+      .codex-dots { left: 20px; right: 20px; }
+    }
+
+    /* Tablet layout refinement */
+    @media (min-width: 601px) and (max-width: 960px) {
+      .page {
+        max-width: 680px;
+        padding:
+          calc(36px + var(--safe-top))
+          calc(28px + var(--safe-right))
+          calc(56px + var(--safe-bottom))
+          calc(28px + var(--safe-left));
+      }
+    }
+
+    /* Mobile layout & native-style bottom sheet modal */
+    @media (max-width: 600px) {
+      .page {
+        padding:
+          calc(24px + var(--safe-top))
+          calc(16px + var(--safe-right))
+          calc(48px + var(--safe-bottom))
+          calc(16px + var(--safe-left));
+      }
+      body.has-bg-image .page {
+        margin:
+          calc(12px + var(--safe-top))
+          calc(12px + var(--safe-right))
+          calc(12px + var(--safe-bottom))
+          calc(12px + var(--safe-left));
+        padding: 22px 16px 32px;
+      }
+      #settingsOverlay {
+        align-items: flex-end;
+        padding: calc(16px + var(--safe-top)) 0 0;
+      }
+      #settingsModal {
+        max-width: 100%;
+        max-height: 88dvh;
+        border-radius: 20px 20px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .sheet-handle {
+        display: block;
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--modal-input-border);
+        margin: 10px auto 0;
+        flex-shrink: 0;
+      }
+      .modal-header { padding: 12px 18px 10px; }
+      .tab-bar-wrap { padding: 0 18px 12px; }
+      .tab-btn { font-size: 13px; padding: 8px 4px; }
+      .modal-body {
+        min-height: min(330px, 48dvh);
+        max-height: 60dvh;
+        padding: 8px 10px;
+      }
+      .modal-footer {
+        padding: 12px 18px calc(14px + var(--safe-bottom));
+      }
+      .setting-row {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+      .url-field-wrap { width: 100%; align-items: stretch; }
+      .text-input-box { width: 100%; }
+      .field-warn { text-align: left; }
+      .modal-control-select { max-width: 100%; }
+    }
+
+    /* Very narrow screens (320px - 380px) */
+    @media (max-width: 380px) {
+      .modal-control-select { width: 100%; }
+      .slider-wrap { width: 100%; justify-content: space-between; }
+      .modal-range { flex: 1; width: auto; }
+      .tab-btn { font-size: 12px; gap: 4px; }
+      .codex-card { padding: 10px 10px 12px; }
+    }
+
+    /* Short landscape phone screens */
+    @media (max-height: 500px) {
+      .modal-body {
+        min-height: 150px;
+        max-height: 54dvh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="bgLayer" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <div class="header-row">
+      <h1><span id="santaHat" hidden>&#127877;</span>&#127876; Christmas</h1>
+      <button id="settingsBtn" class="btn" type="button" aria-label="Settings">&#9881;&#65039; Settings</button>
+    </div>
+    <p class="intro">Check the box next to the thing, seems pretty straightforward.</p>
+    <p class="status" id="status" aria-live="polite">loading uh okay okay</p>
+    <p class="error" id="error" role="alert"></p>
+    <button id="retry" class="btn btn-strong retry" type="button">try again</button>
+    <p class="countdown" id="countdown"></p>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-text" id="progressText"></span>
+    </div>
+    <div id="list"></div>
+    <p class="foot">oh ok so thats cool</p>
+  </main>
+
+  <div id="settingsOverlay" hidden>
+    <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button id="settingsX" class="icon-close" type="button" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="tab-bar-wrap">
+        <div class="tab-bar" id="settingsTabs" role="tablist" aria-label="Settings categories"></div>
+      </div>
+      <div class="modal-body" id="settingsPanels"></div>
+      <div class="modal-footer">
+        <button id="settingsReset" class="modal-btn modal-btn-ghost" type="button">Reset defaults</button>
+        <button id="settingsClose" class="modal-btn modal-btn-primary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SUPABASE_URL = "https://pdggbgjlevadwuyhuzpc.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkZ2diZ2psZXZhZHd1eWh1enBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTMxMTIsImV4cCI6MjExMTQ4OTExMn0.c8upqpck1zmnlPk51Y-TdVVzBuOB5um5abVqSVIw1Hs";
+      const SETTINGS_KEY = "christmas-settings-v4";
+      const ACTIVE_TAB_KEY = "christmas-settings-tab";
+      const CHECKS_CACHE_KEY = "christmas-checks";
+
+      const ITEMS = [
+        { id: "whoosh", name: "WHOOSH! Electronics Screen Cleaner Liquid Refill, 32.1 fl oz, $21.24", detail: "Black Friday deal, 15% off, typical price $24.99. Sprayer liquid for electronics.", link: "https://www.amazon.com/dp/B0CTJ731VB" },
+        { id: "strobe", name: "Drone Strobe Light (Universal, 1 pack), $11.99", detail: "Clip-on anti-collision strobe light for night flying, fits Mini 4 Pro and other DJI drones.", link: "https://a.co/d/0cnGeI9f" },
+        { id: "cable", name: "Anker USB-C to USB-C Cable, 100W (2-Pack, 6 ft, Black), $9.49 with Prime", detail: "Braided 100W fast charging cable, 2-pack, charges the Anker power bank at its full 100W.", link: "https://www.amazon.com/dp/B09LCJPZ1P" },
+        { id: "nano-5k", name: "Anker Nano Power Bank (5K, MagGo, Slim), $42.99", detail: "5,000mAh magnetic power bank, 15W Qi2 wireless, 20W USB-C, 0.34 in thin, 4.3 oz. Snaps onto iPhone 14.", link: "https://joshryan.fyi/ok", linkText: "See stores" },
+        { id: "vibrant-leaves-stamps", name: "USPS Vibrant Leaves Postcard Stamps (sheet of 20), $13", detail: "Postcard stamps, 5 leaf designs, 65 cents each. For sending postcards.", link: "https://store.usps.com/store/product/buy-stamps/vibrant-leaves-postcard-stamps-S_124104", linkText: "USPS Store" }
+      ];
+
+      /* ---- 14 snowfall size stops sorted strictly smallest to largest ---- */
+      const SNOW_SIZES = [
+        { label: "Tiny", minR: 0.6, maxR: 1.1, minSpeed: 0.30, maxSpeed: 0.75, count: 48, mobileCount: 30, alpha: 0.80 },
+        { label: "Extra Small", minR: 0.9, maxR: 1.5, minSpeed: 0.34, maxSpeed: 0.85, count: 52, mobileCount: 34, alpha: 0.80 },
+        { label: "Small", minR: 1.2, maxR: 2.0, minSpeed: 0.37, maxSpeed: 0.95, count: 56, mobileCount: 36, alpha: 0.80 },
+        { label: "ok kinda small", minR: 1.5, maxR: 2.4, minSpeed: 0.40, maxSpeed: 1.05, count: 60, mobileCount: 38, alpha: 0.80 },
+        { label: "small but not too small", minR: 1.8, maxR: 2.9, minSpeed: 0.43, maxSpeed: 1.15, count: 64, mobileCount: 40, alpha: 0.79 },
+        { label: "Medium", minR: 2.2, maxR: 3.6, minSpeed: 0.46, maxSpeed: 1.26, count: 68, mobileCount: 44, alpha: 0.78 },
+        { label: "Little Large", minR: 2.8, maxR: 4.4, minSpeed: 0.50, maxSpeed: 1.38, count: 72, mobileCount: 45, alpha: 0.77 },
+        { label: "Big", minR: 3.4, maxR: 5.2, minSpeed: 0.55, maxSpeed: 1.48, count: 74, mobileCount: 46, alpha: 0.76 },
+        { label: "Medium Large", minR: 4.1, maxR: 6.2, minSpeed: 0.60, maxSpeed: 1.58, count: 74, mobileCount: 45, alpha: 0.75 },
+        { label: "Large", minR: 4.9, maxR: 7.4, minSpeed: 0.65, maxSpeed: 1.68, count: 70, mobileCount: 42, alpha: 0.74 },
+        { label: "Extra Big", minR: 5.8, maxR: 8.8, minSpeed: 0.70, maxSpeed: 1.80, count: 66, mobileCount: 40, alpha: 0.73 },
+        { label: "Extra Large", minR: 7.2, maxR: 10.8, minSpeed: 0.76, maxSpeed: 1.92, count: 60, mobileCount: 36, alpha: 0.72 },
+        { label: "Super Duper Duper Large", minR: 9.5, maxR: 14.5, minSpeed: 0.84, maxSpeed: 2.08, count: 50, mobileCount: 30, alpha: 0.70 },
+        { label: "Extra Extra Extra Extra Large", minR: 13.0, maxR: 21.0, minSpeed: 0.92, maxSpeed: 2.28, count: 38, mobileCount: 24, alpha: 0.66 }
+      ];
+      const DEFAULT_SNOW_SIZE_INDEX = 5; /* "Medium" */
+
+      /* ---- tabs and fixed settings definitions ---- */
+      const TABS = [
+        { id: "appearance", label: "Appearance" },
+        { id: "effects", label: "Effects" },
+        { id: "list", label: "List & Display" }
+      ];
+
+      const SETTING_DEFS = [
+        /* Appearance */
+        { tab: "appearance", key: "darkMode", label: "Dark mode", type: "toggle", def: false },
+        { tab: "appearance", key: "bgColor", label: "Background color", type: "color", def: "" },
+        { tab: "appearance", key: "bgImage", label: "Background image URL", type: "text", def: "", placeholder: "https://..." },
+        { tab: "appearance", key: "accent", label: "Accent color", type: "color", def: "" },
+        { tab: "appearance", key: "font", label: "Font", type: "select", def: "default", options: [["default", "Default"], ["serif", "Serif"], ["mono", "Monospace"]] },
+        { tab: "appearance", key: "fontSize", label: "Font size", type: "slider", def: 16, min: 14, max: 20, step: 1 },
+        { tab: "appearance", key: "santaHat", label: "Santa hat on the title", type: "toggle", def: true },
+
+        /* Effects */
+        { tab: "effects", key: "snow", label: "snowfall", type: "toggle", def: false },
+        {
+          tab: "effects",
+          key: "snowSize",
+          label: "snowfall size",
+          type: "codexSlider",
+          def: DEFAULT_SNOW_SIZE_INDEX,
+          dependsOn: "snow",
+          stops: SNOW_SIZES
+        },
+        { tab: "effects", key: "fireworks", label: "Fireworks", type: "toggle", def: true, motionDependent: true },
+        { tab: "effects", key: "confettiShape", label: "Confetti shape", type: "select", def: "mixed", motionDependent: true, options: [["mixed", "Mixed"], ["circles", "Circles"], ["squares", "Squares"], ["stars", "Stars"]] },
+        { tab: "effects", key: "bigCelebrate", label: "Bigger celebration when everything is checked", type: "toggle", def: true, motionDependent: true },
+
+        /* List & Display */
+        { tab: "list", key: "sort", label: "Sort items", type: "select", def: "original", options: [["original", "Original order"], ["price", "Price, low to high"], ["name", "Name, A to Z"]] },
+        { tab: "list", key: "progress", label: "Progress bar", type: "toggle", def: true },
+        { tab: "list", key: "countdown", label: "Countdown to Christmas", type: "toggle", def: true },
+        { tab: "list", key: "hideUpdated", label: "updated just now", type: "toggle", def: true }
+      ];
+
+      /* ---- DOM refs ---- */
+      const themeColorMetaEl = document.getElementById("themeColorMeta");
+      const bgLayerEl = document.getElementById("bgLayer");
+      const pageEl = document.querySelector(".page");
+      const listEl = document.getElementById("list");
+      const statusEl = document.getElementById("status");
+      const errorEl = document.getElementById("error");
+      const retryEl = document.getElementById("retry");
+      const progressWrapEl = document.getElementById("progressWrap");
+      const progressBarEl = document.getElementById("progressBar");
+      const progressFillEl = document.getElementById("progressFill");
+      const progressTextEl = document.getElementById("progressText");
+      const countdownEl = document.getElementById("countdown");
+      const santaHatEl = document.getElementById("santaHat");
+      const settingsOverlayEl = document.getElementById("settingsOverlay");
+      const settingsModalEl = document.getElementById("settingsModal");
+      const settingsTabsEl = document.getElementById("settingsTabs");
+      const settingsPanelsEl = document.getElementById("settingsPanels");
+      const settingsBtnEl = document.getElementById("settingsBtn");
+      const settingsCloseEl = document.getElementById("settingsClose");
+      const settingsXEl = document.getElementById("settingsX");
+      const settingsResetEl = document.getElementById("settingsReset");
+      const snowCanvas = document.getElementById("snow");
+      const snowCtx = snowCanvas.getContext("2d");
+      const partyCanvas = document.getElementById("confetti");
+      const partyCtx = partyCanvas.getContext("2d");
+
+      const reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      function partyReducedMotion() {
+        return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+      }
+
+      /* ---- color & contrast math (WCAG relative luminance) ---- */
+      function hexToRgb(hex) {
+        const h = hex.replace("#", "");
+        return [
+          parseInt(h.slice(0, 2), 16),
+          parseInt(h.slice(2, 4), 16),
+          parseInt(h.slice(4, 6), 16)
+        ];
+      }
+
+      function rgbToHex(r, g, b) {
+        return "#" + [r, g, b]
+          .map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function relativeLuminance(rgb) {
+        const [r, g, b] = rgb.map((c) => {
+          const s = c / 255;
+          return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+
+      function contrastRatio(rgb1, rgb2) {
+        const l1 = relativeLuminance(rgb1);
+        const l2 = relativeLuminance(rgb2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      function mixRgb(a, b, t) {
+        return [
+          a[0] + (b[0] - a[0]) * t,
+          a[1] + (b[1] - a[1]) * t,
+          a[2] + (b[2] - a[2]) * t
+        ];
+      }
+
+      function ensureContrast(fgHex, bgRgb, minRatio) {
+        const fgRgb = hexToRgb(fgHex);
+        if (contrastRatio(fgRgb, bgRgb) >= minRatio) return fgHex;
+        const bgLum = relativeLuminance(bgRgb);
+        const target = bgLum < 0.179 ? [255, 255, 255] : [18, 18, 20];
+        let lo = 0;
+        let hi = 1;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          if (contrastRatio(mixRgb(fgRgb, target, mid), bgRgb) >= minRatio) hi = mid;
+          else lo = mid;
+        }
+        const res = mixRgb(fgRgb, target, hi);
+        return rgbToHex(res[0], res[1], res[2]);
+      }
+
+      /* Smooth Codex-style blue -> indigo -> violet -> magenta gradient ramp */
+      function codexColorsForProgress(t) {
+        const stops = [
+          [59, 130, 246],
+          [79, 70, 229],
+          [139, 92, 246],
+          [192, 38, 211]
+        ];
+        const scaled = Math.min(1, Math.max(0, t)) * (stops.length - 1);
+        const idx = Math.min(stops.length - 2, Math.floor(scaled));
+        const localT = scaled - idx;
+        const endRgb = mixRgb(stops[idx], stops[idx + 1], localT);
+        const startRgb = mixRgb(stops[0], endRgb, 0.35);
+        return {
+          start: rgbToHex(startRgb[0], startRgb[1], startRgb[2]),
+          end: rgbToHex(endRgb[0], endRgb[1], endRgb[2]),
+          glow: `rgba(${Math.round(endRgb[0])}, ${Math.round(endRgb[1])}, ${Math.round(endRgb[2])}, 0.34)`
+        };
+      }
+
+      /* ---- storage helpers ---- */
+      function readJson(key, fallback) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "null");
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+        } catch (_) {}
+        return fallback;
+      }
+
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+
+      function defaultSettings() {
+        const out = {};
+        for (const d of SETTING_DEFS) out[d.key] = d.def;
+        return out;
+      }
+
+      function sanitizeSettings(raw) {
+        const out = defaultSettings();
+        for (const def of SETTING_DEFS) {
+          if (!(def.key in raw)) continue;
+          const val = raw[def.key];
+          if (def.type === "toggle") {
+            out[def.key] = Boolean(val);
+          } else if (def.type === "select") {
+            if (def.options.some((o) => o[0] === val)) out[def.key] = val;
+          } else if (def.type === "codexSlider") {
+            const maxIdx = def.stops.length - 1;
+            if (typeof val === "number" && Number.isInteger(val) && val >= 0 && val <= maxIdx) {
+              out[def.key] = val;
+            }
+          } else if (def.type === "slider") {
+            const n = Number(val);
+            if (Number.isFinite(n)) out[def.key] = Math.min(def.max, Math.max(def.min, n));
+          } else if (def.type === "color") {
+            if (val === "") out[def.key] = "";
+            else if (typeof val === "string" && /^#[0-9a-f]{6}$/i.test(val)) out[def.key] = val.toLowerCase();
+          } else if (def.type === "text") {
+            if (typeof val === "string") out[def.key] = val;
+          }
+        }
+        return out;
+      }
+
+      /* ---- all runtime state initialized up front ---- */
+      let settings = sanitizeSettings(readJson(SETTINGS_KEY, {}));
+      let state = {};
+      const inFlightIds = new Set();
+      let activeFetchController = null;
+      let bigCelebrateTimer = null;
+      let statusMessage = "loading uh okay okay";
+      let pageBgIsDark = false;
+      let snowRgb = [130, 170, 225];
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let snowflakes = [];
+      let snowRafId = null;
+      let lastSnowTime = 0;
+      const partyColors = ["#d13438", "#0f7b3d", "#f2c94c", "#ffffff", "#e8a838", "#2e9e5b", "#7c5cff", "#ff5fa2"];
+      let confettiPieces = [];
+      let rockets = [];
+      let sparks = [];
+      let partyRafId = null;
+      let lastPartyTime = 0;
+
+      let activeTabId = (() => {
+        try {
+          const saved = sessionStorage.getItem(ACTIVE_TAB_KEY);
+          if (TABS.some((t) => t.id === saved)) return saved;
+        } catch (_) {}
+        return TABS[0].id;
+      })();
+
+      function saveSettings() { writeJson(SETTINGS_KEY, settings); }
+      function saveCache() { writeJson(CHECKS_CACHE_KEY, state); }
+
+      function safeBgImageUrl(raw) {
+        const trimmed = String(raw || "").trim();
+        if (!trimmed) return "";
+        try {
+          const u = new URL(trimmed);
+          const isHttp = u.protocol === "https:" || u.protocol === "http:";
+          const isDataImage = u.protocol === "data:" && /^data:image\//i.test(trimmed);
+          if (!isHttp && !isDataImage) return "";
+          return u.href.replace(/["\\()]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function setStatus(text) {
+        statusMessage = text;
+        statusEl.textContent = text;
+        const hide = !text || (settings.hideUpdated && text === "Updated just now cool");
+        statusEl.style.display = hide ? "none" : "";
+      }
+
+      function priceOf(item) {
+        const m = item.name.match(/\$([\d,]+(?:\.\d+)?)/);
+        return m ? parseFloat(m[1].replace(/,/g, "")) : Infinity;
+      }
+
+      function getSortedItems() {
+        const items = ITEMS.slice();
+        if (settings.sort === "price") items.sort((a, b) => priceOf(a) - priceOf(b));
+        else if (settings.sort === "name") items.sort((a, b) => a.name.localeCompare(b.name));
+        return items;
+      }
+
+      function updateProgress() {
+        const total = ITEMS.length;
+        const done = ITEMS.reduce((acc, it) => acc + (state[it.id] ? 1 : 0), 0);
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressFillEl.style.width = pct + "%";
+        progressBarEl.setAttribute("aria-valuenow", String(pct));
+        progressTextEl.textContent = `${done} of ${total} checked`;
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let xmas = new Date(today.getFullYear(), 11, 25);
+        if (today > xmas) xmas = new Date(today.getFullYear() + 1, 11, 25);
+        const days = Math.round((xmas - today) / 86400000);
+        if (days === 0) countdownEl.textContent = "Merry Christmas! It's today!";
+        else if (days === 1) countdownEl.textContent = "1 day until Christmas";
+        else countdownEl.textContent = `${days} days until Christmas`;
+      }
+
+      /* ---- adaptive color engine ---- */
+      function effectiveBgHex() {
+        if (settings.bgColor) return settings.bgColor;
+        return settings.darkMode ? "#191919" : "#ffffff";
+      }
+
+      function effectiveAccentHex() {
+        if (settings.accent) return settings.accent;
+        return settings.darkMode ? "#60a5fa" : "#0b57d0";
+      }
+
+      function applyAdaptiveTheme() {
+        const bgHex = effectiveBgHex();
+        const bgRgb = hexToRgb(bgHex);
+        const bgLum = relativeLuminance(bgRgb);
+        pageBgIsDark = bgLum < 0.179;
+
+        const accentHex = effectiveAccentHex();
+        const accentLum = relativeLuminance(hexToRgb(accentHex));
+        const accentText = accentLum < 0.34 ? "#ffffff" : "#111113";
+        const modalBgRgb = hexToRgb(settings.darkMode ? "#1c1c1e" : "#ffffff");
+        const modalAccent = ensureContrast(accentHex, modalBgRgb, 3.5);
+
+        const textColor = pageBgIsDark ? "#f8f8f7" : "#18181b";
+        const mutedColor = ensureContrast(pageBgIsDark ? "#d4d4d8" : "#52525b", bgRgb, 5.2);
+        const subtleColor = ensureContrast(pageBgIsDark ? "#bcbcc2" : "#66666e", bgRgb, 4.5);
+        const linkColor = ensureContrast(accentHex, bgRgb, 4.6);
+        const reservedColor = ensureContrast(pageBgIsDark ? "#4ade80" : "#0f7b3d", bgRgb, 4.6);
+        const errorColor = ensureContrast(pageBgIsDark ? "#f87171" : "#c0392b", bgRgb, 4.6);
+        const snowHex = ensureContrast(pageBgIsDark ? "#ffffff" : "#82aae1", bgRgb, 2.2);
+        snowRgb = hexToRgb(snowHex);
+
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty("--bg", bgHex);
+        if (themeColorMetaEl) themeColorMetaEl.setAttribute("content", bgHex);
+
+        const s = document.body.style;
+        s.setProperty("--bg", bgHex);
+        s.setProperty("--text", textColor);
+        s.setProperty("--muted", mutedColor);
+        s.setProperty("--subtle", subtleColor);
+        s.setProperty("--accent", accentHex);
+        s.setProperty("--accent-text", accentText);
+        s.setProperty("--modal-accent", modalAccent);
+        s.setProperty("--link-color", linkColor);
+        s.setProperty("--reserved", reservedColor);
+        s.setProperty("--error", errorColor);
+        s.setProperty("--check-bg", pageBgIsDark ? "#f8f8f7" : "#18181b");
+        s.setProperty("--check-mark", pageBgIsDark ? "#18181b" : "#ffffff");
+        s.setProperty("--border", pageBgIsDark ? "rgba(255, 255, 255, 0.18)" : "rgba(24, 24, 27, 0.14)");
+        s.setProperty("--control-border", pageBgIsDark ? "rgba(255, 255, 255, 0.36)" : "rgba(24, 24, 27, 0.32)");
+        s.setProperty("--btn-bg", pageBgIsDark ? "rgba(255, 255, 255, 0.10)" : "rgba(24, 24, 27, 0.05)");
+        s.setProperty("--btn-hover-bg", pageBgIsDark ? "rgba(255, 255, 255, 0.18)" : "rgba(24, 24, 27, 0.11)");
+        s.setProperty("--progress-track", pageBgIsDark ? "rgba(255, 255, 255, 0.18)" : "rgba(24, 24, 27, 0.14)");
+        s.setProperty("--card-bg", `rgba(${bgRgb[0]}, ${bgRgb[1]}, ${bgRgb[2]}, 0.88)`);
+      }
+
+      /* ---- canvas helpers (HiDPI + delta-time + responsive scaling) ---- */
+      function resizeCanvas(canvas, ctx) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(viewW * dpr);
+        canvas.height = Math.round(viewH * dpr);
+        canvas.style.width = viewW + "px";
+        canvas.style.height = viewH + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function handleResize() {
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        resizeCanvas(snowCanvas, snowCtx);
+        resizeCanvas(partyCanvas, partyCtx);
+        for (const f of snowflakes) {
+          if (f.x > viewW) f.x = Math.random() * viewW;
+          if (f.y > viewH) f.y = Math.random() * viewH;
+        }
+        if (settings.snow) startSnow(false);
+      }
+
+      /* ---- snow ---- */
+      function currentSnowPreset() {
+        const idx = Math.min(SNOW_SIZES.length - 1, Math.max(0, Number(settings.snowSize) || 0));
+        return SNOW_SIZES[idx];
+      }
+
+      function makeFlake(randomY) {
+        const cfg = currentSnowPreset();
+        return {
+          x: Math.random() * viewW,
+          y: randomY ? Math.random() * viewH : -cfg.maxR - 2,
+          r: cfg.minR + Math.random() * (cfg.maxR - cfg.minR),
+          speed: cfg.minSpeed + Math.random() * (cfg.maxSpeed - cfg.minSpeed),
+          drift: (Math.random() - 0.5) * 0.6
+        };
+      }
+
+      function startSnow(rescale) {
+        const cfg = currentSnowPreset();
+        const targetCount = viewW < 640 ? cfg.mobileCount : cfg.count;
+        while (snowflakes.length < targetCount) snowflakes.push(makeFlake(true));
+        if (snowflakes.length > targetCount) snowflakes.length = targetCount;
+        if (rescale) {
+          for (const f of snowflakes) {
+            f.r = cfg.minR + Math.random() * (cfg.maxR - cfg.minR);
+            f.speed = cfg.minSpeed + Math.random() * (cfg.maxSpeed - cfg.minSpeed);
+          }
+        }
+        if (!snowRafId && !document.hidden) {
+          lastSnowTime = 0;
+          snowRafId = requestAnimationFrame(snowTick);
+        }
+      }
+
+      function stopSnow() {
+        if (snowRafId) {
+          cancelAnimationFrame(snowRafId);
+          snowRafId = null;
+        }
+        snowflakes = [];
+        snowCtx.clearRect(0, 0, viewW, viewH);
+      }
+
+      function snowTick(now) {
+        if (!settings.snow || document.hidden) {
+          snowRafId = null;
+          return;
+        }
+        const scale = lastSnowTime ? Math.min(now - lastSnowTime, 50) / 16.6667 : 1;
+        lastSnowTime = now;
+        const cfg = currentSnowPreset();
+
+        snowCtx.clearRect(0, 0, viewW, viewH);
+        snowCtx.fillStyle = `rgba(${snowRgb[0]}, ${snowRgb[1]}, ${snowRgb[2]}, ${cfg.alpha})`;
+        snowCtx.beginPath();
+        for (const f of snowflakes) {
+          f.y += f.speed * scale;
+          f.x += (f.drift + Math.sin(f.y / 40) * 0.3) * scale;
+          if (f.y > viewH + f.r + 4) { f.y = -f.r - 2; f.x = Math.random() * viewW; }
+          if (f.x > viewW + f.r + 4) f.x = -f.r - 2;
+          else if (f.x < -f.r - 4) f.x = viewW + f.r + 2;
+          snowCtx.moveTo(f.x + f.r, f.y);
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+        snowCtx.fill();
+        snowRafId = requestAnimationFrame(snowTick);
+      }
+
+      /* ---- confetti & fireworks ---- */
+      function confettiShapeForPiece() {
+        const s = settings.confettiShape;
+        if (s === "circles") return "circle";
+        if (s === "squares") return "square";
+        if (s === "stars") return "star";
+        const r = Math.random();
+        return r < 0.34 ? "circle" : r < 0.67 ? "square" : "star";
+      }
+
+      function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+        let rot = -Math.PI / 2;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot + step) * innerR, cy + Math.sin(rot + step) * innerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+        }
+        ctx.closePath();
+      }
+
+      function burstConfetti(x, y) {
+        const count = viewW < 640 ? 55 : 90;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2 + Math.random() * 7;
+          confettiPieces.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4,
+            w: 6 + Math.random() * 6,
+            h: 8 + Math.random() * 8,
+            rot: Math.random() * Math.PI,
+            vr: (Math.random() - 0.5) * 0.2,
+            color: partyColors[Math.floor(Math.random() * partyColors.length)],
+            shape: confettiShapeForPiece(),
+            life: 1
+          });
+        }
+      }
+
+      function launchFirework() {
+        rockets.push({
+          x: viewW * (0.15 + Math.random() * 0.7),
+          y: viewH + 12,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: -(11 + Math.random() * 3),
+          targetY: viewH * (0.12 + Math.random() * 0.3),
+          color: partyColors[Math.floor(Math.random() * partyColors.length)]
+        });
+      }
+
+      function explodeFirework(x, y, color) {
+        const count = viewW < 640 ? 45 : 70;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1 + Math.random() * 5;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 2 + Math.random() * 2.5,
+            color: Math.random() < 0.7 ? color : partyColors[Math.floor(Math.random() * partyColors.length)],
+            life: 1
+          });
+        }
+      }
+
+      function startParty() {
+        if (!partyRafId && !document.hidden) {
+          lastPartyTime = 0;
+          partyRafId = requestAnimationFrame(partyTick);
+        }
+      }
+
+      function celebrate(x, y) {
+        if (partyReducedMotion()) return;
+        burstConfetti(x, y);
+        if (settings.fireworks) {
+          launchFirework();
+          setTimeout(launchFirework, 250);
+          setTimeout(launchFirework, 500);
+        }
+        startParty();
+      }
+
+      function bigCelebrate() {
+        if (partyReducedMotion()) return;
+        burstConfetti(viewW * 0.25, viewH * 0.3);
+        burstConfetti(viewW * 0.5, viewH * 0.2);
+        burstConfetti(viewW * 0.75, viewH * 0.3);
+        if (settings.fireworks) {
+          launchFirework();
+          launchFirework();
+          launchFirework();
+          setTimeout(launchFirework, 300);
+          setTimeout(launchFirework, 600);
+        }
+        startParty();
+      }
+
+      function partyTick(now) {
+        if (document.hidden) {
+          partyRafId = null;
+          return;
+        }
+        const scale = lastPartyTime ? Math.min(now - lastPartyTime, 50) / 16.6667 : 1;
+        lastPartyTime = now;
+        const drag = Math.pow(0.99, scale);
+
+        partyCtx.clearRect(0, 0, viewW, viewH);
+
+        const nextConfetti = [];
+        for (const p of confettiPieces) {
+          p.vy += 0.15 * scale;
+          p.x += p.vx * scale;
+          p.y += p.vy * scale;
+          p.vx *= drag;
+          p.rot += p.vr * scale;
+          p.life -= 0.004 * scale;
+          if (p.y >= viewH + 20 || p.life <= 0) continue;
+          nextConfetti.push(p);
+
+          partyCtx.save();
+          partyCtx.globalAlpha = Math.max(p.life, 0);
+          partyCtx.translate(p.x, p.y);
+          partyCtx.rotate(p.rot);
+          partyCtx.fillStyle = p.color;
+          if (p.shape === "star") {
+            drawStar(partyCtx, 0, 0, 5, p.w / 2, p.w / 4);
+            partyCtx.fill();
+          } else if (p.shape === "circle") {
+            partyCtx.beginPath();
+            partyCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            partyCtx.fill();
+          } else {
+            partyCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          partyCtx.restore();
+        }
+        confettiPieces = nextConfetti;
+
+        const nextRockets = [];
+        for (const rk of rockets) {
+          rk.vy += 0.12 * scale;
+          rk.x += rk.vx * scale;
+          rk.y += rk.vy * scale;
+          if (rk.y <= rk.targetY || rk.vy >= -1) {
+            explodeFirework(rk.x, rk.y, rk.color);
+          } else {
+            nextRockets.push(rk);
+            partyCtx.fillStyle = rk.color;
+            partyCtx.beginPath();
+            partyCtx.arc(rk.x, rk.y, 3, 0, Math.PI * 2);
+            partyCtx.fill();
+          }
+        }
+        rockets = nextRockets;
+
+        const nextSparks = [];
+        for (const s of sparks) {
+          s.vy += 0.05 * scale;
+          s.x += s.vx * scale;
+          s.y += s.vy * scale;
+          s.vx *= drag;
+          s.vy *= drag;
+          s.life -= 0.012 * scale;
+          if (s.life <= 0) continue;
+          nextSparks.push(s);
+
+          partyCtx.globalAlpha = Math.max(s.life, 0);
+          partyCtx.fillStyle = s.color;
+          partyCtx.beginPath();
+          partyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          partyCtx.fill();
+        }
+        partyCtx.globalAlpha = 1;
+        sparks = nextSparks;
+
+        if (confettiPieces.length || rockets.length || sparks.length) {
+          partyRafId = requestAnimationFrame(partyTick);
+        } else {
+          partyRafId = null;
+          partyCtx.clearRect(0, 0, viewW, viewH);
+        }
+      }
+
+      /* ---- list DOM (created once, updated in-place) ---- */
+      const rowMap = new Map();
+      function initListDom() {
+        const frag = document.createDocumentFragment();
+        for (const item of ITEMS) {
+          const row = document.createElement("div");
+          row.className = "item";
+
+          const box = document.createElement("button");
+          box.type = "button";
+          box.className = "box";
+          box.setAttribute("role", "checkbox");
+          box.setAttribute("aria-checked", "false");
+          box.addEventListener("click", () => toggle(item.id));
+
+          const body = document.createElement("div");
+          body.className = "body";
+
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = item.name;
+
+          const detail = document.createElement("div");
+          detail.className = "detail";
+          detail.textContent = item.detail;
+
+          const link = document.createElement("div");
+          link.className = "link";
+          const a = document.createElement("a");
+          a.href = item.link;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = item.linkText || "Amazon";
+          link.appendChild(a);
+
+          const reserved = document.createElement("div");
+          reserved.className = "reserved";
+          reserved.textContent = "oh ok thanks ok thanks ok ok ok thank you i am thankful for you thank you";
+
+          body.append(name, detail, link, reserved);
+          row.append(box, body);
+          frag.appendChild(row);
+          rowMap.set(item.id, { row, box, item });
+        }
+        listEl.appendChild(frag);
+      }
+
+      function render() {
+        const sorted = getSortedItems();
+        let needsReorder = false;
+        for (let i = 0; i < sorted.length; i++) {
+          const it = sorted[i];
+          const entry = rowMap.get(it.id);
+          const checked = Boolean(state[it.id]);
+          const busy = inFlightIds.has(it.id);
+
+          entry.row.classList.toggle("is-checked", checked);
+          entry.box.classList.toggle("checked", checked);
+          entry.box.disabled = busy;
+          entry.box.setAttribute("aria-checked", String(checked));
+          entry.box.setAttribute("aria-label", (checked ? "Uncheck " : "Check ") + it.name);
+
+          if (listEl.children[i] !== entry.row) needsReorder = true;
+        }
+        if (needsReorder) {
+          const frag = document.createDocumentFragment();
+          for (const it of sorted) frag.appendChild(rowMap.get(it.id).row);
+          listEl.appendChild(frag);
+        }
+        updateProgress();
+      }
+
+      /* ---- apply settings ---- */
+      function applySettings(rescaleSnow) {
+        document.body.classList.toggle("dark", Boolean(settings.darkMode));
+        applyAdaptiveTheme();
+
+        const safeUrl = safeBgImageUrl(settings.bgImage);
+        document.body.classList.toggle("has-bg-image", Boolean(safeUrl));
+        bgLayerEl.style.backgroundImage = safeUrl ? `url("${safeUrl}")` : "";
+
+        document.body.style.fontFamily =
+          settings.font === "serif" ? "Georgia, 'Times New Roman', serif" :
+          settings.font === "mono" ? "ui-monospace, SFMono-Regular, Menlo, monospace" :
+          "";
+        pageEl.style.fontSize = (settings.fontSize || 16) + "px";
+
+        progressWrapEl.style.display = settings.progress ? "" : "none";
+        countdownEl.style.display = settings.countdown ? "" : "none";
+        santaHatEl.hidden = !settings.santaHat;
+
+        updateCountdown();
+        setStatus(statusMessage);
+        if (settings.snow) startSnow(Boolean(rescaleSnow));
+        else stopSnow();
+        render();
+      }
+
+      /* ---- tabbed settings modal ---- */
+      const tabButtons = new Map();
+      const tabDots = new Map();
+      const tabPanels = new Map();
+      const settingRows = new Map();
+      let motionNoticeEl = null;
+
+      function updateTabDots() {
+        for (const tab of TABS) {
+          const dot = tabDots.get(tab.id);
+          if (!dot) continue;
+          const modified = SETTING_DEFS.some((d) => {
+            if (d.tab !== tab.id) return false;
+            if (d.dependsOn && !settings[d.dependsOn]) return false;
+            return settings[d.key] !== d.def;
+          });
+          dot.hidden = !modified;
+        }
+      }
+
+      function updateDependencies() {
+        for (const def of SETTING_DEFS) {
+          if (!def.dependsOn) continue;
+          const row = settingRows.get(def.key);
+          if (row) row.hidden = !settings[def.dependsOn];
+        }
+      }
+
+      function updateMotionNotice() {
+        const reduced = partyReducedMotion();
+        if (motionNoticeEl) motionNoticeEl.hidden = !reduced;
+        for (const def of SETTING_DEFS) {
+          if (!def.motionDependent) continue;
+          const row = settingRows.get(def.key);
+          if (row) row.classList.toggle("is-muted", reduced);
+        }
+      }
+
+      function selectTab(tabId, focusTab) {
+        if (!TABS.some((t) => t.id === tabId)) tabId = TABS[0].id;
+        activeTabId = tabId;
+        try { sessionStorage.setItem(ACTIVE_TAB_KEY, tabId); } catch (_) {}
+
+        for (const tab of TABS) {
+          const active = tab.id === tabId;
+          const btn = tabButtons.get(tab.id);
+          const panel = tabPanels.get(tab.id);
+          if (btn) {
+            btn.setAttribute("aria-selected", String(active));
+            btn.tabIndex = active ? 0 : -1;
+            if (active && focusTab) btn.focus();
+          }
+          if (panel) panel.hidden = !active;
+        }
+        settingsPanelsEl.scrollTop = 0;
+      }
+
+      function syncColorControl(key) {
+        const input = document.getElementById("setting-" + key);
+        const hexEl = document.getElementById("hex-" + key);
+        const clearEl = document.getElementById("clear-" + key);
+        if (!input || !hexEl || !clearEl) return;
+        const custom = settings[key];
+        const effective = key === "bgColor" ? effectiveBgHex() : effectiveAccentHex();
+        input.value = effective;
+        hexEl.textContent = custom ? custom.toUpperCase() : "Auto";
+        clearEl.hidden = !custom;
+      }
+
+      function buildCodexSlider(def, inputId) {
+        const stops = def.stops;
+        const maxIdx = stops.length - 1;
+
+        const card = document.createElement("div");
+        card.className = "codex-card";
+
+        const top = document.createElement("div");
+        top.className = "codex-top";
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "codex-step-btn";
+        downBtn.setAttribute("aria-label", "Decrease " + def.label);
+        downBtn.innerHTML = "&minus;";
+
+        const meta = document.createElement("div");
+        meta.className = "codex-meta";
+
+        const levelEl = document.createElement("div");
+        levelEl.className = "codex-level";
+
+        const subLabel = document.createElement("label");
+        subLabel.className = "codex-sub";
+        subLabel.htmlFor = inputId;
+
+        meta.append(levelEl, subLabel);
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "codex-step-btn";
+        upBtn.setAttribute("aria-label", "Increase " + def.label);
+        upBtn.textContent = "+";
+
+        top.append(downBtn, meta, upBtn);
+
+        const track = document.createElement("div");
+        track.className = "codex-track";
+
+        const dots = document.createElement("div");
+        dots.className = "codex-dots";
+        dots.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < stops.length; i++) {
+          const dot = document.createElement("span");
+          dot.className = "codex-dot";
+          dots.appendChild(dot);
+        }
+
+        const fill = document.createElement("div");
+        fill.className = "codex-fill";
+        fill.setAttribute("aria-hidden", "true");
+
+        const thumb = document.createElement("div");
+        thumb.className = "codex-thumb";
+        thumb.setAttribute("aria-hidden", "true");
+
+        const input = document.createElement("input");
+        input.id = inputId;
+        input.type = "range";
+        input.className = "codex-native";
+        input.min = "0";
+        input.max = String(maxIdx);
+        input.step = "1";
+
+        track.append(dots, fill, thumb, input);
+        card.append(top, track);
+
+        function syncVisual(idx) {
+          const clamped = Math.min(maxIdx, Math.max(0, idx));
+          const t = maxIdx ? clamped / maxIdx : 0;
+          const colors = codexColorsForProgress(t);
+          const stop = stops[clamped];
+
+          input.value = String(clamped);
+          input.setAttribute("aria-valuetext", stop.label);
+          levelEl.textContent = stop.label;
+          subLabel.textContent = `${def.label} \u00b7 ${clamped + 1} / ${stops.length}`;
+
+          track.style.setProperty("--t", String(t));
+          track.style.setProperty("--fill-start", colors.start);
+          track.style.setProperty("--fill-end", colors.end);
+          track.style.setProperty("--glow", colors.glow);
+
+          downBtn.disabled = clamped <= 0;
+          upBtn.disabled = clamped >= maxIdx;
+        }
+
+        function setLevel(idx) {
+          const clamped = Math.min(maxIdx, Math.max(0, idx));
+          if (settings[def.key] === clamped) return;
+          settings[def.key] = clamped;
+          saveSettings();
+          syncVisual(clamped);
+          if (settings.snow) startSnow(true);
+          updateTabDots();
+        }
+
+        function indexFromClientX(clientX) {
+          const rect = track.getBoundingClientRect();
+          const pad = rect.height / 2;
+          const usable = Math.max(1, rect.width - pad * 2);
+          const ratio = Math.min(1, Math.max(0, (clientX - rect.left - pad) / usable));
+          return Math.round(ratio * maxIdx);
+        }
+
+        let activePointerId = null;
+
+        track.addEventListener("pointerdown", (e) => {
+          if (e.button && e.button !== 0) return;
+          e.preventDefault();
+          activePointerId = e.pointerId;
+          if (track.setPointerCapture) {
+            try { track.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          track.classList.add("is-dragging");
+          setLevel(indexFromClientX(e.clientX));
+          input.focus({ preventScroll: true });
+        });
+
+        track.addEventListener("pointermove", (e) => {
+          if (activePointerId !== e.pointerId) return;
+          setLevel(indexFromClientX(e.clientX));
+        });
+
+        function endPointer(e) {
+          if (activePointerId !== e.pointerId) return;
+          activePointerId = null;
+          track.classList.remove("is-dragging");
+        }
+        track.addEventListener("pointerup", endPointer);
+        track.addEventListener("pointercancel", endPointer);
+
+        input.addEventListener("input", () => setLevel(Number(input.value)));
+        downBtn.addEventListener("click", () => setLevel(settings[def.key] - 1));
+        upBtn.addEventListener("click", () => setLevel(settings[def.key] + 1));
+
+        syncVisual(Number(settings[def.key]) || 0);
+        return card;
+      }
+
+      function buildSettingsModal() {
+        settingsTabsEl.innerHTML = "";
+        settingsPanelsEl.innerHTML = "";
+        tabButtons.clear();
+        tabDots.clear();
+        tabPanels.clear();
+        settingRows.clear();
+
+        /* Build tab buttons */
+        TABS.forEach((tab, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = "tab-" + tab.id;
+          btn.className = "tab-btn";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-controls", "panel-" + tab.id);
+          btn.setAttribute("aria-selected", "false");
+          btn.tabIndex = -1;
+
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = tab.label;
+
+          const dot = document.createElement("span");
+          dot.className = "tab-dot";
+          dot.hidden = true;
+          dot.setAttribute("aria-hidden", "true");
+
+          btn.append(labelSpan, dot);
+          btn.addEventListener("click", () => selectTab(tab.id, false));
+          btn.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              selectTab(TABS[(idx + 1) % TABS.length].id, true);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              selectTab(TABS[(idx - 1 + TABS.length) % TABS.length].id, true);
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              selectTab(TABS[0].id, true);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              selectTab(TABS[TABS.length - 1].id, true);
+            }
+          });
+
+          settingsTabsEl.appendChild(btn);
+          tabButtons.set(tab.id, btn);
+          tabDots.set(tab.id, dot);
+
+          /* Build panel */
+          const panel = document.createElement("div");
+          panel.id = "panel-" + tab.id;
+          panel.className = "tab-panel";
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", btn.id);
+          panel.hidden = true;
+
+          if (tab.id === "effects") {
+            motionNoticeEl = document.createElement("div");
+            motionNoticeEl.className = "motion-notice";
+            motionNoticeEl.hidden = true;
+            motionNoticeEl.textContent = "Reduced motion is enabled on your device, so confetti and fireworks are paused.";
+            panel.appendChild(motionNoticeEl);
+          }
+
+          settingsPanelsEl.appendChild(panel);
+          tabPanels.set(tab.id, panel);
+        });
+
+        /* Populate settings in fixed order inside each tab */
+        for (const def of SETTING_DEFS) {
+          const panel = tabPanels.get(def.tab);
+          const inputId = "setting-" + def.key;
+
+          if (def.type === "codexSlider") {
+            const row = document.createElement("div");
+            row.className = "setting-row is-codex-row" + (def.dependsOn ? " is-child" : "");
+            row.appendChild(buildCodexSlider(def, inputId));
+            panel.appendChild(row);
+            settingRows.set(def.key, row);
+            continue;
+          }
+
+          const row = document.createElement("div");
+          row.className = "setting-row" + (def.dependsOn ? " is-child" : "");
+
+          const label = document.createElement("label");
+          label.className = "setting-label";
+          label.htmlFor = inputId;
+          label.textContent = def.label;
+
+          let control;
+          if (def.type === "toggle") {
+            control = document.createElement("input");
+            control.id = inputId;
+            control.type = "checkbox";
+            control.className = "switch";
+            control.setAttribute("role", "switch");
+            control.checked = Boolean(settings[def.key]);
+            control.addEventListener("change", () => {
+              settings[def.key] = control.checked;
+              if (def.key === "darkMode") {
+                settings.bgColor = "";
+                syncColorControl("bgColor");
+                syncColorControl("accent");
+              }
+              saveSettings();
+              applySettings(def.key === "snow");
+              updateDependencies();
+              updateTabDots();
+            });
+          } else if (def.type === "select") {
+            control = document.createElement("select");
+            control.id = inputId;
+            control.className = "modal-control-select";
+            for (const [val, text] of def.options) {
+              const opt = document.createElement("option");
+              opt.value = val;
+              opt.textContent = text;
+              control.appendChild(opt);
+            }
+            control.value = settings[def.key];
+            control.addEventListener("change", () => {
+              settings[def.key] = control.value;
+              saveSettings();
+              applySettings(false);
+              updateTabDots();
+            });
+          } else if (def.type === "slider") {
+            const wrap = document.createElement("div");
+            wrap.className = "slider-wrap";
+            const input = document.createElement("input");
+            input.id = inputId;
+            input.type = "range";
+            input.className = "modal-range";
+            input.min = String(def.min);
+            input.max = String(def.max);
+            input.step = String(def.step || 1);
+            input.value = String(settings[def.key]);
+            const val = document.createElement("span");
+            val.className = "slider-val";
+            val.textContent = settings[def.key] + "px";
+            input.addEventListener("input", () => {
+              settings[def.key] = Number(input.value);
+              val.textContent = input.value + "px";
+              saveSettings();
+              pageEl.style.fontSize = settings.fontSize + "px";
+              updateTabDots();
+            });
+            wrap.append(input, val);
+            control = wrap;
+          } else if (def.type === "color") {
+            const wrap = document.createElement("div");
+            wrap.className = "color-wrap";
+            const input = document.createElement("input");
+            input.id = inputId;
+            input.type = "color";
+            input.className = "color-input";
+            const hexEl = document.createElement("span");
+            hexEl.id = "hex-" + def.key;
+            hexEl.className = "color-hex";
+            const clearBtn = document.createElement("button");
+            clearBtn.id = "clear-" + def.key;
+            clearBtn.type = "button";
+            clearBtn.className = "color-clear";
+            clearBtn.title = "Reset to Auto";
+            clearBtn.setAttribute("aria-label", "Reset " + def.label + " to Auto");
+            clearBtn.innerHTML = "&times;";
+
+            const effective = def.key === "bgColor" ? effectiveBgHex() : effectiveAccentHex();
+            input.value = effective;
+            hexEl.textContent = settings[def.key] ? settings[def.key].toUpperCase() : "Auto";
+            clearBtn.hidden = !settings[def.key];
+
+            input.addEventListener("input", () => {
+              settings[def.key] = input.value.toLowerCase();
+              hexEl.textContent = settings[def.key].toUpperCase();
+              clearBtn.hidden = false;
+              saveSettings();
+              applyAdaptiveTheme();
+              updateTabDots();
+            });
+            clearBtn.addEventListener("click", () => {
+              settings[def.key] = "";
+              saveSettings();
+              applyAdaptiveTheme();
+              syncColorControl(def.key);
+              updateTabDots();
+            });
+
+            wrap.append(input, hexEl, clearBtn);
+            control = wrap;
+          } else {
+            const outer = document.createElement("div");
+            outer.className = "url-field-wrap";
+            const box = document.createElement("div");
+            box.className = "text-input-box";
+            const input = document.createElement("input");
+            input.id = inputId;
+            input.type = "url";
+            input.inputMode = "url";
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.className = "modal-control-text";
+            input.placeholder = def.placeholder || "";
+            input.value = settings[def.key];
+
+            const clearBtn = document.createElement("button");
+            clearBtn.type = "button";
+            clearBtn.className = "text-clear";
+            clearBtn.title = "Clear URL";
+            clearBtn.setAttribute("aria-label", "Clear background image URL");
+            clearBtn.innerHTML = "&times;";
+
+            const warnEl = document.createElement("span");
+            warnEl.className = "field-warn";
+            warnEl.textContent = "Use a valid http(s) or image URL.";
+
+            function syncUrlState(applyNow) {
+              const raw = input.value.trim();
+              const isValid = !raw || Boolean(safeBgImageUrl(raw));
+              clearBtn.hidden = !input.value.length;
+              warnEl.hidden = isValid;
+              box.classList.toggle("is-invalid", !isValid);
+              if (applyNow) {
+                settings[def.key] = raw;
+                saveSettings();
+                applySettings(false);
+                updateTabDots();
+              }
+            }
+
+            input.addEventListener("input", () => {
+              const raw = input.value.trim();
+              const ready = !raw || Boolean(safeBgImageUrl(raw));
+              syncUrlState(ready);
+            });
+            input.addEventListener("change", () => {
+              input.value = input.value.trim();
+              syncUrlState(true);
+            });
+            clearBtn.addEventListener("click", () => {
+              input.value = "";
+              syncUrlState(true);
+              input.focus();
+            });
+
+            syncUrlState(false);
+            box.append(input, clearBtn);
+            outer.append(box, warnEl);
+            control = outer;
+          }
+
+          row.append(label, control);
+          panel.appendChild(row);
+          settingRows.set(def.key, row);
+        }
+
+        updateDependencies();
+        updateMotionNotice();
+        updateTabDots();
+        selectTab(activeTabId, false);
+      }
+
+      function getModalFocusables() {
+        return Array.from(
+          settingsModalEl.querySelectorAll(
+            'button:not([disabled]):not([hidden]), input:not([disabled]):not([hidden]), select:not([disabled]):not([hidden]), [tabindex="0"]'
+          )
+        ).filter((el) => el.offsetParent !== null);
+      }
+
+      function openSettings() {
+        buildSettingsModal();
+        settingsOverlayEl.hidden = false;
+        document.body.classList.add("modal-open");
+        const activeBtn = tabButtons.get(activeTabId);
+        if (activeBtn) activeBtn.focus();
+      }
+
+      function closeSettings() {
+        if (settingsOverlayEl.hidden) return;
+        settingsOverlayEl.hidden = true;
+        document.body.classList.remove("modal-open");
+        settingsBtnEl.focus();
+      }
+
+      settingsBtnEl.addEventListener("click", openSettings);
+      settingsCloseEl.addEventListener("click", closeSettings);
+      settingsXEl.addEventListener("click", closeSettings);
+      settingsResetEl.addEventListener("click", () => {
+        settings = defaultSettings();
+        saveSettings();
+        applySettings(true);
+        buildSettingsModal();
+      });
+      settingsOverlayEl.addEventListener("click", (e) => {
+        if (e.target === settingsOverlayEl) closeSettings();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (settingsOverlayEl.hidden) return;
+        if (e.key === "Escape") {
+          closeSettings();
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = getModalFocusables();
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !settingsModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      if (reducedMotionQuery && reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener("change", updateMotionNotice);
+      }
+
+      /* ---- Supabase sync ---- */
+      function apiHeaders(extra) {
+        return Object.assign({
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + SUPABASE_ANON_KEY,
+          "Content-Type": "application/json"
+        }, extra);
+      }
+
+      function fetchState() {
+        if (activeFetchController) activeFetchController.abort();
+        const controller = new AbortController();
+        activeFetchController = controller;
+        let timedOut = false;
+        const timer = setTimeout(() => {
+          timedOut = true;
+          controller.abort();
+        }, 10000);
+
+        return fetch(SUPABASE_URL + "/rest/v1/christmas_checks?select=item_id,checked", {
+          headers: apiHeaders(),
+          signal: controller.signal
+        })
+          .then((r) => {
+            clearTimeout(timer);
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then((rows) => {
+            if (activeFetchController === controller) activeFetchController = null;
+            const next = {};
+            if (Array.isArray(rows)) {
+              for (const row of rows) next[row.item_id] = Boolean(row.checked);
+            }
+            for (const id of inFlightIds) next[id] = Boolean(state[id]);
+            state = next;
+            saveCache();
+            setStatus("Updated just now cool");
+            errorEl.style.display = "none";
+            retryEl.style.display = "none";
+            render();
+          })
+          .catch((err) => {
+            clearTimeout(timer);
+            if (activeFetchController === controller) activeFetchController = null;
+            if (err && err.name === "AbortError") {
+              if (!timedOut) return;
+              throw new Error("timed out after 10 seconds");
+            }
+            throw err;
+          });
+      }
+
+      function toggle(id) {
+        if (inFlightIds.has(id)) return;
+        const prev = Boolean(state[id]);
+        const checked = !prev;
+        const entry = rowMap.get(id);
+
+        if (checked && entry) {
+          const r = entry.box.getBoundingClientRect();
+          celebrate(r.left + r.width / 2, r.top + r.height / 2);
+        }
+
+        state[id] = checked;
+        inFlightIds.add(id);
+        render();
+
+        if (bigCelebrateTimer) {
+          clearTimeout(bigCelebrateTimer);
+          bigCelebrateTimer = null;
+        }
+        if (checked && settings.bigCelebrate && ITEMS.every((it) => state[it.id])) {
+          bigCelebrateTimer = setTimeout(() => {
+            bigCelebrateTimer = null;
+            if (ITEMS.every((it) => state[it.id])) bigCelebrate();
+          }, 350);
+        }
+
+        setStatus("Saving…");
+        const saveController = new AbortController();
+        const saveTimer = setTimeout(() => saveController.abort(), 10000);
+
+        fetch(SUPABASE_URL + "/rest/v1/christmas_checks?on_conflict=item_id", {
+          method: "POST",
+          headers: apiHeaders({ Prefer: "resolution=merge-duplicates" }),
+          signal: saveController.signal,
+          body: JSON.stringify([{ item_id: id, checked, updated_at: new Date().toISOString() }])
+        })
+          .then((r) => {
+            clearTimeout(saveTimer);
+            if (!r.ok) throw new Error("HTTP " + r.status);
+          })
+          .then(() => {
+            inFlightIds.delete(id);
+            saveCache();
+            errorEl.style.display = "none";
+            retryEl.style.display = "none";
+            setStatus("Updated just now cool");
+            render();
+            if (inFlightIds.size === 0) fetchState().catch(() => {});
+          })
+          .catch((err) => {
+            clearTimeout(saveTimer);
+            inFlightIds.delete(id);
+            state[id] = prev;
+            saveCache();
+            render();
+            const reason = err && err.name === "AbortError"
+              ? "timed out after 10 seconds"
+              : (err && err.message ? err.message : "no internet");
+            errorEl.textContent = `ok so that didnt work (${reason}), try again`;
+            errorEl.style.display = "block";
+            retryEl.style.display = "inline-block";
+            setStatus("");
+          });
+      }
+
+      function showLoadError(err) {
+        const reason = err && err.message ? err.message : "no internet";
+        errorEl.textContent = `Check-off is offline ok ok (${reason}). The list still shows, but yeah, no, that's bad. Uh, fix it, please.`;
+        errorEl.style.display = "block";
+        retryEl.style.display = "inline-block";
+        setStatus("");
+        render();
+      }
+
+      retryEl.addEventListener("click", () => {
+        errorEl.style.display = "none";
+        retryEl.style.display = "none";
+        setStatus("loading uh okay okay");
+        fetchState().catch(showLoadError);
+      });
+
+      /* ---- visibility, resize & polling ---- */
+      window.addEventListener("resize", handleResize);
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", handleResize);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (snowRafId) { cancelAnimationFrame(snowRafId); snowRafId = null; }
+          if (partyRafId) { cancelAnimationFrame(partyRafId); partyRafId = null; }
+        } else {
+          updateCountdown();
+          if (settings.snow) startSnow(false);
+          if (confettiPieces.length || rockets.length || sparks.length) startParty();
+          if (inFlightIds.size === 0) fetchState().catch(() => {});
+        }
+      });
+
+      setInterval(() => {
+        if (!document.hidden && inFlightIds.size === 0) {
+          fetchState().catch(() => {});
+        }
+      }, 15000);
+
+      /* ---- boot ---- */
+      initListDom();
+      handleResize();
+      state = readJson(CHECKS_CACHE_KEY, {});
+      applySettings(false);
+      fetchState().catch(showLoadError);
+    })();
+  </script>
+</body>
+</html>
