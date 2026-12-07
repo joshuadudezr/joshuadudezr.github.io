@@ -3,20 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Woah woah woah here</title>
+<title>404 - Page not found</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 body{font-family:'Google Sans',sans-serif;line-height:1.5;overflow-wrap:anywhere}
 h1{font-size:clamp(2rem,8vw,3rem);line-height:1.2}
 a{display:inline-block;padding-block:.5rem}
+#suggestion{margin-top:1rem}
+#pages{margin-top:2rem}
 </style>
 </head>
 <body>
 <h1>404</h1>
-<p>Woah woah woah here. This page doesn't exist.</p>
-<a href="/">Go to the main page</a>
+<p>This page doesn't exist.</p>
+<p id="suggestion"></p>
+<p><a href="/">Go to the main page</a></p>
+<div id="pages">
+<p>Or try one of these:</p>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/christmas2026.html">Christmas list</a></li>
+<li><a href="/ok.html">Anker Nano 5K</a></li>
+<li><a href="/helen.html">Helen</a></li>
+<li><a href="/joshuatools.html">Joshua Tools</a></li>
+<li><a href="/418.html">418</a></li>
+</ul>
+</div>
 <script>
-if(confirm('Woah woah woah here, this page does not exist. Press "OK" to go to the main page.')) location.replace('/');
+var pages = [
+  {slug: '', name: 'Home', url: '/'},
+  {slug: 'christmas2026', name: 'Christmas list', url: '/christmas2026.html'},
+  {slug: 'ok', name: 'Anker Nano 5K', url: '/ok.html'},
+  {slug: 'helen', name: 'Helen', url: '/helen.html'},
+  {slug: 'joshuatools', name: 'Joshua Tools', url: '/joshuatools.html'},
+  {slug: '418', name: '418', url: '/418.html'}
+];
+function distance(a, b) {
+  var m = a.length, n = b.length, d = [];
+  for (var i = 0; i <= m; i++) d[i] = [i];
+  for (var j = 0; j <= n; j++) d[0][j] = j;
+  for (var i = 1; i <= m; i++) {
+    for (var j = 1; j <= n; j++) {
+      var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+    }
+  }
+  return d[m][n];
+}
+var aliases = {
+  'christmas': 'christmas2026', 'chrismas': 'christmas2026',
+  'chrismas2026': 'christmas2026', 'christmas2025': 'christmas2026',
+  'christmas2027': 'christmas2026', 'xmas2026': 'christmas2026',
+  'christmaslist': 'christmas2026', 'christmas-list': 'christmas2026',
+  'okay': 'ok', 'okk': 'ok', 'nano': 'ok', 'nano5k': 'ok', 'anker': 'ok',
+  'heln': 'helen', 'hellen': 'helen', 'helenne': 'helen',
+  'joshuatool': 'joshuatools', 'joshutools': 'joshuatools',
+  'joshtools': 'joshuatools', 'joshua-tools': 'joshuatools',
+  'joshua': 'joshuatools', 'josh': 'joshuatools',
+  '419': '418', '481': '418', 'teapot': '418',
+  'index': '', 'indx': '', 'home': '', 'main': ''
+};
+var path = location.pathname.replace(/^\/|\.html?$/g, '').toLowerCase();
+if (path) {
+  var best = null, bestDist = Infinity;
+  if (aliases.hasOwnProperty(path)) {
+    var slug = aliases[path];
+    pages.forEach(function (p) { if (p.slug === slug) best = p; });
+  } else {
+    pages.forEach(function (p) {
+      var dist = distance(path, p.slug);
+      if (dist < bestDist) { bestDist = dist; best = p; }
+    });
+    if (bestDist > 3) best = null;
+  }
+  if (best) {
+    var el = document.getElementById('suggestion');
+    el.innerHTML = 'Did you mean <a href="' + best.url + '">' + best.name + '</a>?';
+  }
+}
 </script>
 </body>
 </html>
