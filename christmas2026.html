@@ -986,7 +986,14 @@
         { id: "strobe", name: "Drone Strobe Light (Universal, 1 pack), $11.99", detail: "Clip-on anti-collision strobe light for night flying, fits Mini 4 Pro and other DJI drones.", link: "https://a.co/d/0cnGeI9f" },
         { id: "cable", name: "Anker USB-C to USB-C Cable, 100W (2-Pack, 6 ft, Black), $9.49 with Prime", detail: "Braided 100W fast charging cable, 2-pack, charges the Anker power bank at its full 100W.", link: "https://www.amazon.com/dp/B09LCJPZ1P" },
         { id: "nano-5k", name: "Anker Nano Power Bank (5K, MagGo, Slim), $42.99", detail: "5,000mAh magnetic power bank, 15W Qi2 wireless, 20W USB-C, 0.34 in thin, 4.3 oz. Snaps onto iPhone 14.", link: "https://joshryan.fyi/ok", linkText: "See stores" },
-        { id: "vibrant-leaves-stamps", name: "USPS Vibrant Leaves Postcard Stamps (sheet of 20), $13", detail: "Postcard stamps, 5 leaf designs, 65 cents each. For sending postcards.", link: "https://store.usps.com/store/product/buy-stamps/vibrant-leaves-postcard-stamps-S_124104", linkText: "USPS Store" }
+        { id: "vibrant-leaves-stamps", name: "USPS Vibrant Leaves Postcard Stamps (sheet of 20), $13", detail: "Postcard stamps, 5 leaf designs, 65 cents each. For sending postcards.", link: "https://store.usps.com/store/product/buy-stamps/vibrant-leaves-postcard-stamps-S_124104", linkText: "USPS Store" },
+        { id: "insta360-tripod", name: "Insta360 All-Purpose Tripod, $34.90", detail: "For the X5. Amazon: must pay for shipping. Insta360 site: out of stock right now. B&H: in stock. Adorama: backordered. Unique Photo: usually ships in 7 to 14 days.", links: [
+          { text: "Amazon (must pay shipping)", href: "https://www.amazon.com/s?k=Insta360+All-Purpose+Tripod" },
+          { text: "Insta360 (out of stock)", href: "https://store.insta360.com/product/all_purpose_tripod" },
+          { text: "B&H (in stock)", href: "https://www.bhphotovideo.com/c/product/1650028-REG/insta360_cintrph_b_all_purpose_outdoor_tripod_for.html" },
+          { text: "Adorama (backordered)", href: "https://www.adorama.com/insta360-all-purpose-tripod-action-camera-mount/p/instcintrphb" },
+          { text: "Unique Photo", href: "https://www.uniquephoto.com/product/insta360-all-purpose-tripod" }
+        ] }
       ];
 
       /* ---- 14 snowfall size stops sorted strictly smallest to largest ---- */
@@ -1649,12 +1656,16 @@
 
           const link = document.createElement("div");
           link.className = "link";
-          const a = document.createElement("a");
-          a.href = item.link;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = item.linkText || "Amazon";
-          link.appendChild(a);
+          const itemLinks = item.links || [{ text: item.linkText || "Amazon", href: item.link }];
+          itemLinks.forEach((entry, index) => {
+            if (index) link.appendChild(document.createTextNode(" · "));
+            const a = document.createElement("a");
+            a.href = entry.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = entry.text;
+            link.appendChild(a);
+          });
 
           const reserved = document.createElement("div");
           reserved.className = "reserved";
